@@ -40,10 +40,8 @@
             --radius-full: 100px;
             --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
             --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
-            --tier-essential: #4ECDC4;
-            --tier-classic: #6C63FF;
-            --tier-premium: #FFD700;
-            --tier-elite: #FF6B6B;
+            --tier-black: #FFD700;
+            --tier-pool: #00D4AA;
             --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
@@ -185,10 +183,8 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .badge-essential { background: rgba(78, 205, 196, 0.15); color: var(--tier-essential); }
-        .badge-classic { background: rgba(108, 99, 255, 0.15); color: var(--tier-classic); }
-        .badge-premium { background: rgba(255, 215, 0, 0.15); color: var(--tier-premium); }
-        .badge-elite { background: rgba(255, 107, 107, 0.15); color: var(--tier-elite); }
+        .badge-black { background: rgba(255, 215, 0, 0.15); color: var(--tier-black); }
+        .badge-pool { background: rgba(0, 212, 170, 0.15); color: var(--tier-pool); }
 
         .card {
             background: var(--bg-card);
@@ -336,14 +332,10 @@
         .tier-card .tier-icon { font-size: 32px; margin-bottom: 10px; }
         .tier-card .tier-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
         .tier-card .tier-price { font-size: 12px; color: var(--text-3); }
-        .tier-card.essential { border-color: rgba(78, 205, 196, 0.3); }
-        .tier-card.essential:hover { background: rgba(78, 205, 196, 0.08); border-color: var(--tier-essential); }
-        .tier-card.classic { border-color: rgba(108, 99, 255, 0.3); }
-        .tier-card.classic:hover { background: rgba(108, 99, 255, 0.08); border-color: var(--tier-classic); }
-        .tier-card.premium { border-color: rgba(255, 215, 0, 0.2); }
-        .tier-card.premium:hover { background: rgba(255, 215, 0, 0.06); border-color: var(--tier-premium); }
-        .tier-card.elite { border-color: rgba(255, 107, 107, 0.2); }
-        .tier-card.elite:hover { background: rgba(255, 107, 107, 0.06); border-color: var(--tier-elite); }
+        .tier-card.black { border-color: rgba(255, 215, 0, 0.3); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 215, 0, 0.05) 100%); }
+        .tier-card.black:hover { background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 215, 0, 0.12) 100%); border-color: var(--gold); }
+        .tier-card.pool { border-color: rgba(0, 212, 170, 0.3); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 170, 0.05) 100%); }
+        .tier-card.pool:hover { background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 170, 0.12) 100%); border-color: var(--accent); }
 
         /* Barber Cards */
         .barber-card {
@@ -806,28 +798,20 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
 
-        <div class="section-pad"><h3 class="section-title">Choose your tier</h3></div>
+        <div class="section-pad"><h3 class="section-title">How do you want to book?</h3></div>
 
-        <div class="tier-scroll">
-            <div class="tier-card essential" onclick="filterByTier('essential')">
-                <div class="tier-icon">&#9986;</div>
-                <div class="tier-name">Essential</div>
-                <div class="tier-price">From $20</div>
+        <div style="display:flex;gap:12px;padding:0 20px 24px;">
+            <div class="tier-card black" style="flex:1;width:auto;" onclick="selectBookingMode('black')">
+                <div class="tier-icon">&#128081;</div>
+                <div class="tier-name" style="color: var(--gold);">FadeCraft Black</div>
+                <div class="tier-price">Solo VIP Experience</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:6px;">1-on-1 with your barber</div>
             </div>
-            <div class="tier-card classic" onclick="filterByTier('classic')">
-                <div class="tier-icon">&#128136;</div>
-                <div class="tier-name">Classic</div>
-                <div class="tier-price">From $35</div>
-            </div>
-            <div class="tier-card premium" onclick="filterByTier('premium')">
-                <div class="tier-icon">&#11088;</div>
-                <div class="tier-name">Premium</div>
-                <div class="tier-price">From $55</div>
-            </div>
-            <div class="tier-card elite" onclick="filterByTier('elite')">
-                <div class="tier-icon">&#128142;</div>
-                <div class="tier-name">Elite</div>
-                <div class="tier-price">From $85</div>
+            <div class="tier-card pool" style="flex:1;width:auto;" onclick="selectBookingMode('pool')">
+                <div class="tier-icon">&#128101;</div>
+                <div class="tier-name" style="color: var(--accent);">FadeCraft Pool</div>
+                <div class="tier-price">Group Discount</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:6px;">3-5 people, save 20%</div>
             </div>
         </div>
 
@@ -851,11 +835,9 @@
         </div>
 
         <div class="filter-bar" id="filter-bar">
-            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All</button>
-            <button class="chip" data-filter="essential" onclick="setFilter('essential', this)">Essential</button>
-            <button class="chip" data-filter="classic" onclick="setFilter('classic', this)">Classic</button>
-            <button class="chip" data-filter="premium" onclick="setFilter('premium', this)">Premium</button>
-            <button class="chip" data-filter="elite" onclick="setFilter('elite', this)">Elite</button>
+            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All Barbers</button>
+            <button class="chip" data-filter="black" onclick="setFilter('black', this)">&#128081; Black</button>
+            <button class="chip" data-filter="pool" onclick="setFilter('pool', this)">&#128101; Pool</button>
         </div>
 
         <div class="sort-row">
@@ -900,6 +882,7 @@
 
         <p class="profile-bio" id="profile-bio"></p>
 
+        <div id="profile-pool-info"></div>
         <div class="section-pad"><h3 class="section-title">Services</h3></div>
         <div class="service-list" id="profile-services"></div>
 
@@ -1037,13 +1020,17 @@
 
 <script>
 // ========== DATA ==========
+const POOL_DISCOUNT = 0.20;
+
 const barbers = [
     {
         id: 1,
         name: "Marcus Johnson",
         initials: "MJ",
         specialty: "Fades & Tapers",
-        tier: "premium",
+        tier: "black",
+        poolAvailable: true,
+        maxGroupSize: 4,
         rating: 4.9,
         reviews: 312,
         cuts: 2847,
@@ -1067,7 +1054,9 @@ const barbers = [
         name: "Andre Williams",
         initials: "AW",
         specialty: "Classic Cuts & Styling",
-        tier: "classic",
+        tier: "black",
+        poolAvailable: true,
+        maxGroupSize: 5,
         rating: 4.7,
         reviews: 189,
         cuts: 1520,
@@ -1090,13 +1079,15 @@ const barbers = [
         name: "DeShawn Carter",
         initials: "DC",
         specialty: "Budget Fades & Buzz Cuts",
-        tier: "essential",
+        tier: "pool",
+        poolAvailable: true,
+        maxGroupSize: 5,
         rating: 4.5,
         reviews: 97,
         cuts: 680,
         years: 3,
         distance: 0.5,
-        bio: "Quality cuts at affordable prices. I believe everyone deserves to look their best without breaking the bank. Fast, friendly, and always fresh.",
+        bio: "Group booking specialist. I love cutting for crews -- bring the boys through and everyone saves. Quality cuts at affordable prices, especially when you roll deep.",
         services: [
             { name: "Basic Buzz Cut", duration: "20 min", price: 20 },
             { name: "Standard Fade", duration: "30 min", price: 25 },
@@ -1104,8 +1095,8 @@ const barbers = [
             { name: "Kids Cut", duration: "20 min", price: 15 }
         ],
         reviewsList: [
-            { name: "Alex T.", rating: 5, date: "1 day ago", text: "Best value in the city. DeShawn is fast and the cut always looks clean." },
-            { name: "Brandon S.", rating: 4, date: "5 days ago", text: "Great for a quick clean-up. Always available and easy to book." }
+            { name: "Alex T.", rating: 5, date: "1 day ago", text: "Booked DeShawn for me and 4 friends. Everyone looked fresh and we saved a ton." },
+            { name: "Brandon S.", rating: 4, date: "5 days ago", text: "Great for group bookings. Fast, efficient, and the discount is real." }
         ]
     },
     {
@@ -1113,13 +1104,15 @@ const barbers = [
         name: "Kai Nakamura",
         initials: "KN",
         specialty: "Luxury Grooming & Design",
-        tier: "elite",
+        tier: "black",
+        poolAvailable: false,
+        maxGroupSize: 1,
         rating: 5.0,
         reviews: 156,
         cuts: 1200,
         years: 12,
         distance: 2.1,
-        bio: "Celebrity barber and master groomer. Trained in Tokyo and Los Angeles. I provide a luxury grooming experience with premium organic products and meticulous attention to detail. Each appointment is a curated experience.",
+        bio: "Celebrity barber and master groomer. Trained in Tokyo and Los Angeles. I provide a luxury 1-on-1 grooming experience with premium organic products. Each appointment is a curated VIP experience -- no groups, just you.",
         services: [
             { name: "Signature Cut", duration: "60 min", price: 85 },
             { name: "Executive Package", duration: "90 min", price: 130 },
@@ -1137,13 +1130,15 @@ const barbers = [
         name: "Tony Reyes",
         initials: "TR",
         specialty: "Fades & Beard Work",
-        tier: "classic",
+        tier: "black",
+        poolAvailable: true,
+        maxGroupSize: 4,
         rating: 4.8,
         reviews: 234,
         cuts: 1890,
         years: 6,
         distance: 1.5,
-        bio: "Specializing in all types of fades and expert beard work. I take pride in creating personalized looks that match your style and face shape. Always bringing good vibes and clean cuts.",
+        bio: "Specializing in all types of fades and expert beard work. I take pride in creating personalized looks that match your style and face shape. Book solo for the VIP treatment, or bring your crew for group rates.",
         services: [
             { name: "Drop Fade", duration: "35 min", price: 38 },
             { name: "Beard Trim & Shape", duration: "25 min", price: 28 },
@@ -1159,14 +1154,16 @@ const barbers = [
         id: 6,
         name: "Jaylen Brooks",
         initials: "JB",
-        specialty: "Quick Cuts & Touch-Ups",
-        tier: "essential",
+        specialty: "Group Cuts & Touch-Ups",
+        tier: "pool",
+        poolAvailable: true,
+        maxGroupSize: 5,
         rating: 4.4,
         reviews: 63,
         cuts: 410,
         years: 2,
         distance: 0.3,
-        bio: "New to the game but hustling hard. I offer quick, affordable cuts for guys who want to stay fresh without the wait. Mobile and always ready.",
+        bio: "The group booking king. I specialize in getting whole crews looking fresh fast. Grab 3-5 of your boys, book a Pool session, and everybody saves. Mobile and always ready.",
         services: [
             { name: "Quick Buzz", duration: "15 min", price: 15 },
             { name: "Shape Up", duration: "20 min", price: 20 },
@@ -1174,8 +1171,8 @@ const barbers = [
             { name: "Lineup Touch-Up", duration: "15 min", price: 12 }
         ],
         reviewsList: [
-            { name: "Kevin D.", rating: 4, date: "3 days ago", text: "Fast and affordable. Jaylen gets the job done. Great for maintenance cuts." },
-            { name: "Marcus B.", rating: 5, date: "1 week ago", text: "Super convenient for a quick touch-up before going out." }
+            { name: "Kevin D.", rating: 4, date: "3 days ago", text: "Booked Jaylen for a group of 5 before a wedding. Fast, affordable, everyone looked great." },
+            { name: "Marcus B.", rating: 5, date: "1 week ago", text: "Best deal in the city for group cuts. We all saved 20%." }
         ]
     },
     {
@@ -1183,7 +1180,9 @@ const barbers = [
         name: "Victor Osei",
         initials: "VO",
         specialty: "Afro Textures & Natural Hair",
-        tier: "premium",
+        tier: "black",
+        poolAvailable: true,
+        maxGroupSize: 3,
         rating: 4.9,
         reviews: 278,
         cuts: 2100,
@@ -1206,13 +1205,15 @@ const barbers = [
         name: "Dimitri Volkov",
         initials: "DV",
         specialty: "European Cuts & Styling",
-        tier: "elite",
+        tier: "black",
+        poolAvailable: false,
+        maxGroupSize: 1,
         rating: 4.9,
         reviews: 198,
         cuts: 1650,
         years: 15,
         distance: 3.2,
-        bio: "Master barber trained in Milan and London. Bringing European precision and artistry to every cut. I specialize in textured crops, pompadours, and modern gentleman's styles with a luxury touch.",
+        bio: "Master barber trained in Milan and London. Exclusive 1-on-1 VIP experience only. I specialize in textured crops, pompadours, and modern gentleman's styles with a luxury touch.",
         services: [
             { name: "Precision Cut", duration: "50 min", price: 90 },
             { name: "Textured Crop", duration: "45 min", price: 80 },
@@ -1229,13 +1230,15 @@ const barbers = [
         name: "Omar Hassan",
         initials: "OH",
         specialty: "Fades & Line Art",
-        tier: "classic",
+        tier: "pool",
+        poolAvailable: true,
+        maxGroupSize: 5,
         rating: 4.6,
         reviews: 142,
         cuts: 980,
         years: 4,
         distance: 0.9,
-        bio: "Creative barber specializing in fresh fades and intricate line art. Whether you want something clean and simple or bold and artistic, I've got you covered.",
+        bio: "Creative barber who loves group sessions. Bring the squad through for fresh fades and intricate line art. Group discount means everyone eats. Solo bookings welcome too.",
         services: [
             { name: "Mid Fade", duration: "30 min", price: 35 },
             { name: "Fade + Line Art", duration: "50 min", price: 55 },
@@ -1243,7 +1246,7 @@ const barbers = [
             { name: "Beard Lineup", duration: "20 min", price: 22 }
         ],
         reviewsList: [
-            { name: "Malik R.", rating: 5, date: "2 days ago", text: "The line art Omar does is insane. True artist with the clippers." },
+            { name: "Malik R.", rating: 5, date: "2 days ago", text: "Booked Omar for a Pool session with my roommates. The line art was insane and we all saved money." },
             { name: "Jamal W.", rating: 4, date: "1 week ago", text: "Solid fades and great conversation. Always enjoy my appointments." }
         ]
     },
@@ -1252,13 +1255,15 @@ const barbers = [
         name: "Leo Martinez",
         initials: "LM",
         specialty: "All-Around Barber",
-        tier: "essential",
+        tier: "pool",
+        poolAvailable: true,
+        maxGroupSize: 5,
         rating: 4.6,
         reviews: 108,
         cuts: 750,
         years: 3,
         distance: 0.6,
-        bio: "Versatile barber comfortable with all styles and textures. I keep it simple, clean, and affordable. No frills, just great cuts at great prices.",
+        bio: "Versatile barber comfortable with all styles and textures. The go-to guy for group bookings -- bring the whole family or friend group and everyone saves 20%. No frills, just great cuts.",
         services: [
             { name: "Standard Cut", duration: "25 min", price: 22 },
             { name: "Fade", duration: "30 min", price: 25 },
@@ -1266,7 +1271,7 @@ const barbers = [
             { name: "Senior/Kids Cut", duration: "20 min", price: 18 }
         ],
         reviewsList: [
-            { name: "Paul H.", rating: 5, date: "5 days ago", text: "Leo is super reliable. Great cuts at fair prices. My whole family goes to him." },
+            { name: "Paul H.", rating: 5, date: "5 days ago", text: "Leo is super reliable. Booked a Pool session for my family of 4. Great cuts at fair prices." },
             { name: "Nick G.", rating: 4, date: "2 weeks ago", text: "Good solid barber. No complaints. Always consistent." }
         ]
     },
@@ -1275,7 +1280,9 @@ const barbers = [
         name: "Xavier Cole",
         initials: "XC",
         specialty: "Modern Styles & Color",
-        tier: "premium",
+        tier: "black",
+        poolAvailable: true,
+        maxGroupSize: 3,
         rating: 4.8,
         reviews: 201,
         cuts: 1340,
@@ -1298,13 +1305,15 @@ const barbers = [
         name: "Rafael Dominguez",
         initials: "RD",
         specialty: "Traditional & Razor Work",
-        tier: "classic",
+        tier: "pool",
+        poolAvailable: true,
+        maxGroupSize: 4,
         rating: 4.7,
         reviews: 167,
         cuts: 1420,
         years: 6,
         distance: 1.1,
-        bio: "Old-school barber with new-school skills. I specialize in traditional razor work, straight-edge shaves, and classic gentleman's cuts. Clean lines, sharp edges, good times.",
+        bio: "Old-school barber with new-school skills. I specialize in traditional razor work, straight-edge shaves, and classic gentleman's cuts. Solo or group -- everyone gets the same quality.",
         services: [
             { name: "Classic Cut", duration: "30 min", price: 35 },
             { name: "Straight Razor Shave", duration: "35 min", price: 42 },
@@ -1313,16 +1322,16 @@ const barbers = [
         ],
         reviewsList: [
             { name: "Anthony R.", rating: 5, date: "4 days ago", text: "Rafael's straight razor work is art. Smoothest shave I've ever had." },
-            { name: "Derek M.", rating: 4, date: "1 week ago", text: "Great traditional barbering. If you appreciate the craft, Rafael is your guy." }
+            { name: "Derek M.", rating: 4, date: "1 week ago", text: "Booked a Pool session -- great traditional barbering for the whole crew." }
         ]
     }
 ];
 
 const myBookings = [
-    { id: 1, barberId: 1, barberName: "Marcus Johnson", barberInitials: "MJ", service: "Skin Fade", date: "May 28, 2026", time: "2:00 PM", status: "confirmed", price: 55, address: "123 Main St, SF" },
-    { id: 2, barberId: 5, barberName: "Tony Reyes", barberInitials: "TR", service: "Fade + Beard Combo", date: "Jun 2, 2026", time: "10:30 AM", status: "pending", price: 58, address: "456 Oak Ave, SF" },
-    { id: 3, barberId: 2, barberName: "Andre Williams", barberInitials: "AW", service: "Classic Haircut", date: "May 20, 2026", time: "3:00 PM", status: "completed", price: 35, address: "789 Pine St, SF" },
-    { id: 4, barberId: 4, barberName: "Kai Nakamura", barberInitials: "KN", service: "Signature Cut", date: "May 15, 2026", time: "11:00 AM", status: "completed", price: 85, address: "321 Elm St, SF" }
+    { id: 1, barberId: 1, barberName: "Marcus Johnson", barberInitials: "MJ", service: "Skin Fade", date: "May 28, 2026", time: "2:00 PM", status: "confirmed", price: 55, mode: "black", groupSize: 1, address: "123 Main St, SF" },
+    { id: 2, barberId: 6, barberName: "Jaylen Brooks", barberInitials: "JB", service: "Basic Fade", date: "Jun 2, 2026", time: "10:30 AM", status: "pending", price: 53, mode: "pool", groupSize: 3, address: "456 Oak Ave, SF" },
+    { id: 3, barberId: 2, barberName: "Andre Williams", barberInitials: "AW", service: "Classic Haircut", date: "May 20, 2026", time: "3:00 PM", status: "completed", price: 35, mode: "black", groupSize: 1, address: "789 Pine St, SF" },
+    { id: 4, barberId: 4, barberName: "Kai Nakamura", barberInitials: "KN", service: "Signature Cut", date: "May 15, 2026", time: "11:00 AM", status: "completed", price: 85, mode: "black", groupSize: 1, address: "321 Elm St, SF" }
 ];
 
 const dashboardSchedule = [
@@ -1351,7 +1360,32 @@ let currentFilter = 'all';
 let isBarberMode = false;
 let selectedBarber = null;
 let bookingStep = 0;
+let bookingMode = 'black';
+let groupSize = 1;
 let bookingData = { service: null, date: null, time: null, address: '', notes: '' };
+
+function selectBookingMode(mode) {
+    bookingMode = mode;
+    if (mode === 'pool') groupSize = 3;
+    else groupSize = 1;
+    currentFilter = mode;
+    navigateTo('explore');
+    document.querySelectorAll('#filter-bar .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.filter === mode);
+    });
+    renderExploreBarbers();
+}
+
+function getPrice(price) {
+    if (bookingMode === 'pool' && groupSize >= 3) {
+        return Math.round(price * (1 - POOL_DISCOUNT));
+    }
+    return price;
+}
+
+function getGroupTotal(price) {
+    return getPrice(price) * groupSize;
+}
 
 // ========== NAVIGATION ==========
 function navigateTo(view, addToHistory = true) {
@@ -1427,6 +1461,12 @@ function renderStars(rating) {
 }
 
 function renderBarberCard(barber) {
+    const basePrice = barber.services[0].price;
+    const showPool = bookingMode === 'pool' && barber.poolAvailable;
+    const displayPrice = showPool ? getPrice(basePrice) : basePrice;
+    const tierLabel = barber.tier === 'black' ? '&#128081; Black' : '&#128101; Pool';
+    const poolTag = barber.poolAvailable ? `<span style="font-size:10px;color:var(--accent);margin-left:4px;">&#128101; Groups OK</span>` : '';
+
     return `
         <div class="card card-clickable" onclick="openBarberProfile(${barber.id})">
             <div class="barber-card">
@@ -1434,16 +1474,20 @@ function renderBarberCard(barber) {
                 <div class="barber-info">
                     <div class="barber-name">
                         ${barber.name}
-                        <span class="badge badge-${barber.tier}">${barber.tier}</span>
+                        <span class="badge badge-${barber.tier}">${tierLabel}</span>
                     </div>
-                    <div class="barber-specialty">${barber.specialty}</div>
+                    <div class="barber-specialty">${barber.specialty}${poolTag}</div>
                     <div class="barber-meta">
                         <span class="rating">&#9733; ${barber.rating}</span>
                         <span>${barber.reviews} reviews</span>
                         <span>${barber.distance} mi</span>
                     </div>
                 </div>
-                <div class="barber-price">$${barber.services[0].price}+</div>
+                <div class="barber-price" style="${showPool ? 'display:flex;flex-direction:column;align-items:flex-end;' : ''}">
+                    ${showPool ? `<span style="font-size:11px;text-decoration:line-through;color:var(--text-4);">$${basePrice}</span>` : ''}
+                    <span>$${displayPrice}+</span>
+                    ${showPool ? `<span style="font-size:10px;color:var(--accent);">/person</span>` : ''}
+                </div>
             </div>
         </div>
     `;
@@ -1459,8 +1503,10 @@ function renderExploreBarbers() {
     const search = document.getElementById('explore-search')?.value.toLowerCase() || '';
     const sort = document.getElementById('sort-select')?.value || 'rating';
 
-    if (currentFilter !== 'all') {
-        filtered = filtered.filter(b => b.tier === currentFilter);
+    if (currentFilter === 'pool') {
+        filtered = filtered.filter(b => b.poolAvailable);
+    } else if (currentFilter === 'black') {
+        filtered = filtered.filter(b => b.tier === 'black');
     }
 
     if (search) {
@@ -1497,6 +1543,9 @@ function setFilter(filter, el) {
 
 function filterByTier(tier) {
     currentFilter = tier;
+    bookingMode = tier;
+    if (tier === 'pool') groupSize = 3;
+    else groupSize = 1;
     navigateTo('explore');
     document.querySelectorAll('#filter-bar .chip').forEach(c => {
         c.classList.toggle('active', c.dataset.filter === tier);
@@ -1522,6 +1571,26 @@ function openBarberProfile(id) {
     document.getElementById('profile-years').textContent = selectedBarber.years;
     document.getElementById('profile-bio').textContent = selectedBarber.bio;
     document.getElementById('book-price-value').textContent = '$' + selectedBarber.services[0].price;
+
+    const poolInfo = selectedBarber.poolAvailable
+        ? `<div style="margin:0 20px 20px;padding:14px 16px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">&#128101;</span>
+            <div style="flex:1;">
+                <div style="font-size:13px;font-weight:600;color:var(--accent);">Pool Available</div>
+                <div style="font-size:12px;color:var(--text-3);">Book for ${selectedBarber.maxGroupSize >= 3 ? '3-' + selectedBarber.maxGroupSize : 'up to ' + selectedBarber.maxGroupSize} people &amp; save 20% each</div>
+            </div>
+            <button class="btn btn-sm" style="background:var(--accent);color:var(--bg);font-size:12px;padding:8px 14px;" onclick="bookingMode='pool';groupSize=3;startBooking();">Book Group</button>
+        </div>`
+        : `<div style="margin:0 20px 20px;padding:14px 16px;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.15);border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">&#128081;</span>
+            <div>
+                <div style="font-size:13px;font-weight:600;color:var(--gold);">Black Only</div>
+                <div style="font-size:12px;color:var(--text-3);">Exclusive 1-on-1 VIP experience</div>
+            </div>
+        </div>`;
+    document.querySelector('.service-list').insertAdjacentHTML('beforebegin', '');
+    const poolContainer = document.getElementById('profile-pool-info');
+    if (poolContainer) poolContainer.innerHTML = poolInfo;
 
     document.getElementById('profile-services').innerHTML = selectedBarber.services.map((s, i) => `
         <div class="service-item" onclick="selectServiceFromProfile(${i})">
@@ -1561,24 +1630,40 @@ function startBooking() {
     renderBookingStep();
 }
 
-function renderBookingStep() {
-    const steps = document.querySelectorAll('#booking-steps .booking-step');
-    steps.forEach((s, i) => {
-        s.className = 'booking-step';
-        if (i < bookingStep) s.classList.add('completed');
-        if (i === bookingStep) s.classList.add('current');
-    });
+function setGroupSize(size) {
+    groupSize = size;
+    renderBookingStep();
+}
 
-    const titles = ['Select a Service', 'Choose a Date', 'Pick a Time', 'Confirm Booking'];
+function renderBookingStep() {
+    const isPool = bookingMode === 'pool' && selectedBarber.poolAvailable;
+    const totalSteps = isPool ? 5 : 4;
+    const stepsContainer = document.getElementById('booking-steps');
+    stepsContainer.innerHTML = Array.from({length: totalSteps}, (_, i) => {
+        let cls = 'booking-step';
+        if (i < bookingStep) cls += ' completed';
+        if (i === bookingStep) cls += ' current';
+        return `<div class="${cls}"></div>`;
+    }).join('');
+
+    const titles = isPool
+        ? ['Select a Service', 'Group Size', 'Choose a Date', 'Pick a Time', 'Confirm Booking']
+        : ['Select a Service', 'Choose a Date', 'Pick a Time', 'Confirm Booking'];
     document.getElementById('booking-title').textContent = titles[bookingStep];
     document.getElementById('booking-back-btn').style.display = bookingStep === 0 ? 'none' : '';
-    document.getElementById('booking-next-btn').textContent = bookingStep === 3 ? 'Confirm Booking' : 'Continue';
+    document.getElementById('booking-next-btn').textContent = bookingStep === totalSteps - 1 ? 'Confirm Booking' : 'Continue';
 
     const content = document.getElementById('booking-content');
 
-    switch (bookingStep) {
-        case 0:
-            content.innerHTML = `<div class="service-list">${selectedBarber.services.map((s, i) => `
+    const dateStep = isPool ? 2 : 1;
+    const timeStep = isPool ? 3 : 2;
+    const confirmStep = isPool ? 4 : 3;
+
+    if (bookingStep === 0) {
+        content.innerHTML = `
+            ${isPool ? '<div style="padding:0 20px 16px;"><div style="background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--accent);display:flex;align-items:center;gap:8px;">&#128101; Pool Mode &mdash; 20% off per person for groups of 3-5</div></div>' : ''}
+            ${!isPool && selectedBarber.poolAvailable ? '<div style="padding:0 20px 16px;"><div style="background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:8px;">&#128081; Black Mode &mdash; Solo VIP experience</div></div>' : ''}
+            <div class="service-list">${selectedBarber.services.map((s, i) => `
                 <div class="service-item ${bookingData.service && bookingData.service.name === s.name ? 'selected' : ''}"
                      onclick="selectBookingService(${i})">
                     <div>
@@ -1588,76 +1673,112 @@ function renderBookingStep() {
                     <div class="service-price">$${s.price}</div>
                 </div>
             `).join('')}</div>`;
-            break;
-
-        case 1:
-            const dates = generateDates();
-            content.innerHTML = `
-                <div class="date-scroll">${dates.map((d, i) => `
-                    <div class="date-item ${bookingData.date && bookingData.date.full === d.full ? 'selected' : ''}"
-                         onclick="selectDate(${i})">
-                        <div class="day-name">${d.dayName}</div>
-                        <div class="day-num">${d.dayNum}</div>
-                    </div>
-                `).join('')}</div>
-            `;
-            break;
-
-        case 2:
-            const times = generateTimes();
-            content.innerHTML = `
-                <div class="time-grid">${times.map(t => `
-                    <div class="time-slot ${t.available ? '' : 'unavailable'} ${bookingData.time === t.label ? 'selected' : ''}"
-                         onclick="${t.available ? `selectTime('${t.label}')` : ''}">
-                        ${t.label}
-                    </div>
-                `).join('')}</div>
-            `;
-            break;
-
-        case 3:
-            content.innerHTML = `
-                <div class="booking-summary">
-                    <div class="summary-row">
-                        <span class="label">Barber</span>
-                        <span>${selectedBarber.name}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span class="label">Service</span>
-                        <span>${bookingData.service.name}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span class="label">Date</span>
-                        <span>${bookingData.date.full}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span class="label">Time</span>
-                        <span>${bookingData.time}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span class="label">Duration</span>
-                        <span>${bookingData.service.duration}</span>
-                    </div>
-                    <div class="summary-row total">
-                        <span>Total</span>
-                        <span>$${bookingData.service.price}</span>
-                    </div>
+    } else if (isPool && bookingStep === 1) {
+        const maxG = selectedBarber.maxGroupSize || 5;
+        content.innerHTML = `
+            <div style="padding:0 20px;">
+                <p style="color:var(--text-2);font-size:14px;margin-bottom:20px;">How many people in your group? Everyone gets the same service at 20% off.</p>
+                <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">
+                    ${[3,4,5].filter(n => n <= maxG).map(n => `
+                        <div onclick="setGroupSize(${n})" style="width:80px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${groupSize === n ? 'var(--primary)' : 'var(--bg-card)'};border:2px solid ${groupSize === n ? 'var(--primary)' : 'var(--border)'};border-radius:var(--radius);cursor:pointer;transition:all 0.2s;">
+                            <span style="font-size:28px;font-weight:800;">${n}</span>
+                            <span style="font-size:11px;color:${groupSize === n ? 'rgba(255,255,255,0.8)' : 'var(--text-3)'};">people</span>
+                        </div>
+                    `).join('')}
                 </div>
-                <div class="booking-address">
-                    <div class="input-group">
-                        <label>Your Address</label>
-                        <input type="text" placeholder="Enter your address" value="${bookingData.address}"
-                               oninput="bookingData.address = this.value">
+                ${bookingData.service ? `
+                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;">
+                    <div style="font-size:13px;color:var(--text-3);margin-bottom:4px;">Price per person</div>
+                    <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                        <span style="font-size:16px;text-decoration:line-through;color:var(--text-4);">$${bookingData.service.price}</span>
+                        <span style="font-size:28px;font-weight:800;color:var(--accent);">$${getPrice(bookingData.service.price)}</span>
                     </div>
-                    <div class="input-group">
-                        <label>Notes for your barber (optional)</label>
-                        <textarea style="width:100%;padding:14px 16px;background:var(--bg-input);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:15px;outline:none;resize:vertical;min-height:80px;font-family:inherit;"
-                                  placeholder="Any special requests or instructions..."
-                                  oninput="bookingData.notes = this.value">${bookingData.notes}</textarea>
-                    </div>
+                    <div style="font-size:13px;color:var(--text-3);margin-top:8px;">Group total: <strong style="color:var(--text);">$${getGroupTotal(bookingData.service.price)}</strong> for ${groupSize} people</div>
+                    <div style="font-size:12px;color:var(--accent);margin-top:4px;">You save $${(bookingData.service.price * groupSize) - getGroupTotal(bookingData.service.price)} total!</div>
                 </div>
-            `;
-            break;
+                ` : ''}
+            </div>`;
+    } else if (bookingStep === dateStep) {
+        const dates = generateDates();
+        content.innerHTML = `
+            <div class="date-scroll">${dates.map((d, i) => `
+                <div class="date-item ${bookingData.date && bookingData.date.full === d.full ? 'selected' : ''}"
+                     onclick="selectDate(${i})">
+                    <div class="day-name">${d.dayName}</div>
+                    <div class="day-num">${d.dayNum}</div>
+                </div>
+            `).join('')}</div>
+        `;
+    } else if (bookingStep === timeStep) {
+        const times = generateTimes();
+        content.innerHTML = `
+            <div class="time-grid">${times.map(t => `
+                <div class="time-slot ${t.available ? '' : 'unavailable'} ${bookingData.time === t.label ? 'selected' : ''}"
+                     onclick="${t.available ? `selectTime('${t.label}')` : ''}">
+                    ${t.label}
+                </div>
+            `).join('')}</div>
+        `;
+    } else if (bookingStep === confirmStep) {
+        const isPoolBooking = isPool && groupSize >= 3;
+        const perPersonPrice = isPoolBooking ? getPrice(bookingData.service.price) : bookingData.service.price;
+        const totalPrice = isPoolBooking ? getGroupTotal(bookingData.service.price) : bookingData.service.price;
+        const savings = isPoolBooking ? (bookingData.service.price * groupSize) - totalPrice : 0;
+
+        content.innerHTML = `
+            <div style="padding:0 20px 12px;">
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-full);font-size:13px;font-weight:600;${isPoolBooking ? 'background:rgba(0,212,170,0.15);color:var(--accent);' : 'background:rgba(255,215,0,0.15);color:var(--gold);'}">
+                    ${isPoolBooking ? '&#128101; FadeCraft Pool' : '&#128081; FadeCraft Black'}
+                </div>
+            </div>
+            <div class="booking-summary">
+                <div class="summary-row">
+                    <span class="label">Barber</span>
+                    <span>${selectedBarber.name}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Service</span>
+                    <span>${bookingData.service.name}</span>
+                </div>
+                ${isPoolBooking ? `<div class="summary-row">
+                    <span class="label">Group Size</span>
+                    <span>${groupSize} people</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Per Person</span>
+                    <span style="color:var(--accent);">$${perPersonPrice} <span style="text-decoration:line-through;color:var(--text-4);font-size:12px;">$${bookingData.service.price}</span></span>
+                </div>` : ''}
+                <div class="summary-row">
+                    <span class="label">Date</span>
+                    <span>${bookingData.date.full}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Time</span>
+                    <span>${bookingData.time}</span>
+                </div>
+                ${isPoolBooking && savings > 0 ? `<div class="summary-row">
+                    <span class="label">You Save</span>
+                    <span style="color:var(--accent);font-weight:600;">-$${savings}</span>
+                </div>` : ''}
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$${totalPrice}</span>
+                </div>
+            </div>
+            <div class="booking-address">
+                <div class="input-group">
+                    <label>Your Address</label>
+                    <input type="text" placeholder="Enter your address" value="${bookingData.address}"
+                           oninput="bookingData.address = this.value">
+                </div>
+                <div class="input-group">
+                    <label>Notes for your barber (optional)</label>
+                    <textarea style="width:100%;padding:14px 16px;background:var(--bg-input);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:15px;outline:none;resize:vertical;min-height:80px;font-family:inherit;"
+                              placeholder="Any special requests or instructions..."
+                              oninput="bookingData.notes = this.value">${bookingData.notes}</textarea>
+                </div>
+            </div>
+        `;
     }
 }
 
@@ -1704,19 +1825,25 @@ function generateTimes() {
 }
 
 function nextBookingStep() {
+    const isPool = bookingMode === 'pool' && selectedBarber.poolAvailable;
+    const totalSteps = isPool ? 5 : 4;
+    const dateStep = isPool ? 2 : 1;
+    const timeStep = isPool ? 3 : 2;
+    const confirmStep = isPool ? 4 : 3;
+
     if (bookingStep === 0 && !bookingData.service) {
         showToast('Please select a service');
         return;
     }
-    if (bookingStep === 1 && !bookingData.date) {
+    if (bookingStep === dateStep && !bookingData.date) {
         showToast('Please select a date');
         return;
     }
-    if (bookingStep === 2 && !bookingData.time) {
+    if (bookingStep === timeStep && !bookingData.time) {
         showToast('Please select a time');
         return;
     }
-    if (bookingStep === 3) {
+    if (bookingStep === confirmStep) {
         confirmBooking();
         return;
     }
@@ -1732,6 +1859,9 @@ function prevBookingStep() {
 }
 
 function confirmBooking() {
+    const isPoolBooking = bookingMode === 'pool' && selectedBarber.poolAvailable && groupSize >= 3;
+    const totalPrice = isPoolBooking ? getGroupTotal(bookingData.service.price) : bookingData.service.price;
+
     const newBooking = {
         id: myBookings.length + 1,
         barberId: selectedBarber.id,
@@ -1741,13 +1871,16 @@ function confirmBooking() {
         date: bookingData.date.full,
         time: bookingData.time,
         status: 'confirmed',
-        price: bookingData.service.price,
+        price: totalPrice,
+        mode: isPoolBooking ? 'pool' : 'black',
+        groupSize: isPoolBooking ? groupSize : 1,
         address: bookingData.address || 'Address not set'
     };
     myBookings.unshift(newBooking);
 
+    const modeLabel = isPoolBooking ? `Pool (${groupSize} people)` : 'Black (Solo VIP)';
     document.getElementById('modal-details').textContent =
-        `${bookingData.service.name} with ${selectedBarber.name} on ${bookingData.date.full} at ${bookingData.time}`;
+        `${bookingData.service.name} with ${selectedBarber.name} on ${bookingData.date.full} at ${bookingData.time} — ${modeLabel} — $${totalPrice}`;
     document.getElementById('confirmation-modal').classList.add('active');
 
     bookingData = { service: null, date: null, time: null, address: '', notes: '' };
@@ -1800,7 +1933,7 @@ function renderBookings(tab = 'upcoming') {
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         ${b.time}
                     </span>
-                    <span style="font-weight: 600; color: var(--primary-light);">$${b.price}</span>
+                    <span style="font-weight: 600; color: var(--primary-light);">$${b.price}${b.groupSize > 1 ? ' (' + b.groupSize + ' ppl)' : ''}</span>
                 </div>
             </div>
         </div>

@@ -3,845 +3,529 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FadeCraft - Mobile Barber Booking</title>
-    <meta name="description" content="Book mobile barbers on demand. From budget-friendly fades to luxury grooming experiences. Find your perfect barber today.">
+    <title>Fadex - Go fresh with Fadex</title>
+    <meta name="description" content="Book mobile barbers on demand. Solo VIP or group discounts. Your barber, delivered. Fadex.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.svg">
-    <meta name="theme-color" content="#1a1a2e">
+    <meta name="theme-color" content="#ffffff">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
         :root {
-            --primary: #6C63FF;
-            --primary-light: #8B83FF;
-            --primary-dark: #5A52E0;
-            --primary-glow: rgba(108, 99, 255, 0.3);
-            --accent: #00D4AA;
-            --accent-dark: #00B894;
-            --warning: #FFA502;
-            --danger: #FF4757;
-            --gold: #FFD700;
-            --bg: #0f0f1a;
-            --bg-card: #1a1a2e;
-            --bg-card-hover: #222240;
-            --bg-input: #16162b;
-            --bg-overlay: rgba(15, 15, 26, 0.95);
-            --border: rgba(108, 99, 255, 0.15);
-            --border-strong: rgba(108, 99, 255, 0.3);
-            --text: #FFFFFF;
-            --text-2: rgba(255, 255, 255, 0.75);
-            --text-3: rgba(255, 255, 255, 0.5);
-            --text-4: rgba(255, 255, 255, 0.3);
-            --radius: 16px;
-            --radius-sm: 10px;
-            --radius-full: 100px;
-            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
-            --tier-black: #FFD700;
-            --tier-pool: #00D4AA;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --black: #000000;
+            --white: #ffffff;
+            --gray-50: #f6f6f6;
+            --gray-100: #eeeeee;
+            --gray-200: #e2e2e2;
+            --gray-300: #c7c7c7;
+            --gray-400: #a0a0a0;
+            --gray-500: #6e6e6e;
+            --gray-600: #4a4a4a;
+            --gray-700: #333333;
+            --green: #09b83e;
+            --green-light: #e6f9ec;
+            --blue: #276ef1;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-full: 500px;
         }
-
-        html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-
-        body {
-            font-family: var(--font);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            overflow-x: hidden;
-            min-height: 100dvh;
-        }
-
-        ::selection { background: var(--primary); color: white; }
+        html { -webkit-font-smoothing: antialiased; }
+        body { font-family: var(--font); background: var(--white); color: var(--black); line-height: 1.4; overflow-x: hidden; min-height: 100dvh; }
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
         input, select, textarea { font-family: inherit; }
+        .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; position: relative; background: var(--white); }
 
-        .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; position: relative; background: var(--bg); }
-
-        /* Views */
-        .view { display: none; min-height: 100dvh; padding-bottom: 90px; animation: fadeIn 0.25s ease; }
+        .view { display: none; min-height: 100dvh; padding-bottom: 80px; animation: fadeIn 0.2s ease; }
         .view.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
         /* Bottom Nav */
         .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 480px;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border);
-            display: flex;
-            padding: 8px 0 calc(8px + var(--safe-bottom));
-            z-index: 90;
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 480px;
+            background: var(--white); border-top: 1px solid var(--gray-100);
+            display: flex; padding: 6px 0 calc(6px + var(--safe-bottom)); z-index: 90;
         }
         .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            padding: 6px 0;
-            font-size: 10px;
-            font-weight: 500;
-            color: var(--text-3);
-            transition: color 0.2s;
+            flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+            padding: 6px 0; font-size: 10px; font-weight: 600; color: var(--gray-400); transition: color 0.2s;
         }
-        .nav-item.active { color: var(--primary); }
+        .nav-item.active { color: var(--black); }
         .nav-item svg { width: 24px; height: 24px; }
 
-        /* Common Components */
-        .section-pad { padding: 0 20px; }
-        .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-        .section-subtitle {
-            font-size: 13px;
-            color: var(--text-3);
-            margin-top: -12px;
-            margin-bottom: 16px;
-        }
-
+        /* Buttons */
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 28px;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 15px;
-            transition: all 0.2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            font-weight: 600; font-size: 15px; transition: all 0.15s; border-radius: var(--radius-full);
         }
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        .btn-primary:active { transform: scale(0.98); }
-        .btn-outline {
-            border: 1.5px solid var(--border-strong);
-            color: var(--text);
-        }
-        .btn-outline:hover { border-color: var(--primary); background: rgba(108, 99, 255, 0.1); }
+        .btn-black { background: var(--black); color: var(--white); padding: 14px 24px; }
+        .btn-black:active { background: var(--gray-700); transform: scale(0.98); }
+        .btn-white { background: var(--white); color: var(--black); padding: 14px 24px; }
+        .btn-white:active { background: var(--gray-50); }
+        .btn-outline { border: 1px solid var(--gray-200); color: var(--black); padding: 12px 20px; }
+        .btn-outline:active { background: var(--gray-50); }
         .btn-block { width: 100%; }
-        .btn-sm { padding: 10px 20px; font-size: 13px; }
+        .btn-sm { padding: 10px 18px; font-size: 13px; }
+        .btn-green { background: var(--green); color: var(--white); padding: 14px 24px; }
+        .btn-green:active { opacity: 0.9; }
 
         .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            font-size: 13px;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--text-2);
-            transition: all 0.2s;
-            cursor: pointer;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 8px 16px; border-radius: var(--radius-full);
+            font-size: 14px; font-weight: 500;
+            background: var(--gray-50); color: var(--black); border: 1px solid transparent;
+            transition: all 0.15s; cursor: pointer;
         }
-        .chip.active { background: var(--primary); border-color: var(--primary); color: white; }
-
-        .stars { color: var(--gold); font-size: 12px; display: inline-flex; gap: 1px; }
+        .chip.active { background: var(--black); color: var(--white); }
 
         .avatar {
-            width: 56px; height: 56px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: var(--bg-card);
+            width: 48px; height: 48px; border-radius: 50%; background: var(--gray-100);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 20px; color: var(--primary);
-            flex-shrink: 0;
+            font-weight: 700; font-size: 16px; color: var(--black); flex-shrink: 0;
         }
-        .avatar-sm { width: 40px; height: 40px; font-size: 14px; }
         .avatar-lg { width: 80px; height: 80px; font-size: 28px; }
+        .avatar-sm { width: 36px; height: 36px; font-size: 12px; }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 10px;
-            border-radius: var(--radius-full);
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .badge-black { background: rgba(255, 215, 0, 0.15); color: var(--tier-black); }
-        .badge-pool { background: rgba(0, 212, 170, 0.15); color: var(--tier-pool); }
+        .section-pad { padding: 0 16px; }
 
-        .card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            transition: all 0.2s;
+        .input-field {
+            width: 100%; padding: 16px; background: var(--gray-50); border: none;
+            border-radius: var(--radius); font-size: 16px; color: var(--black); outline: none;
         }
-        .card:hover { border-color: var(--border-strong); }
-        .card-clickable { cursor: pointer; }
-        .card-clickable:active { transform: scale(0.98); }
+        .input-field:focus { background: var(--gray-100); }
+        .input-field::placeholder { color: var(--gray-400); }
 
-        .input-group {
-            position: relative;
-            margin-bottom: 16px;
+        /* ===== LIVE MAP ===== */
+        .live-map {
+            position: relative; height: 280px; margin: 0 16px 0; border-radius: var(--radius-lg);
+            overflow: hidden; background: #e8e4dd;
         }
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-2);
-            margin-bottom: 6px;
+        .map-streets {
+            position: absolute; inset: 0;
+            background:
+                linear-gradient(90deg, transparent 29%, #fff 29%, #fff 31%, transparent 31%,
+                    transparent 49%, #fff 49%, #fff 51%, transparent 51%,
+                    transparent 69%, #fff 69%, #fff 71%, transparent 71%),
+                linear-gradient(0deg, transparent 19%, #fff 19%, #fff 21%, transparent 21%,
+                    transparent 39%, #fff 39%, #fff 41%, transparent 41%,
+                    transparent 59%, #fff 59%, #fff 61%, transparent 61%,
+                    transparent 79%, #fff 79%, #fff 81%, transparent 81%),
+                #eae6df;
         }
-        .input-group input, .input-group select, .input-group textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: var(--bg-input);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text);
-            font-size: 15px;
-            transition: border-color 0.2s;
-            outline: none;
+        .map-blocks {
+            position: absolute; inset: 0;
         }
-        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
-            border-color: var(--primary);
+        .map-block {
+            position: absolute; border-radius: 4px; background: #d9d5ce;
         }
-        .input-group input::placeholder { color: var(--text-4); }
+        .map-you {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 10; display: flex; flex-direction: column; align-items: center;
+        }
+        .map-you-dot {
+            width: 18px; height: 18px; border-radius: 50%;
+            background: var(--black); border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .map-you-pulse {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(0,0,0,0.08);
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            animation: mapPulse 2s ease-in-out infinite;
+        }
+        @keyframes mapPulse {
+            0% { transform: translate(-50%,-50%) scale(0.5); opacity: 0.6; }
+            100% { transform: translate(-50%,-50%) scale(1.5); opacity: 0; }
+        }
+        .map-you-label {
+            margin-top: 4px; background: var(--black); color: var(--white);
+            font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-full);
+            white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .map-barber {
+            position: absolute; z-index: 5; transition: left 3s ease-in-out, top 3s ease-in-out;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center;
+        }
+        .map-barber-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; border: 2px solid var(--white);
+            transition: transform 0.2s;
+        }
+        .map-barber:hover .map-barber-icon { transform: scale(1.15); }
+        .map-barber-name {
+            margin-top: 2px; background: var(--white); color: var(--black);
+            font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-full);
+            white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            max-width: 70px; overflow: hidden; text-overflow: ellipsis;
+        }
+        .map-barber.pool .map-barber-icon { border-color: var(--green); }
+        .map-overlay-bottom {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 12px 16px; z-index: 15;
+            background: linear-gradient(transparent, rgba(232,228,221,0.95));
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .map-count { font-size: 13px; font-weight: 700; color: var(--black); }
+        .map-count span { color: var(--green); }
 
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-3);
+        /* ===== HOME ===== */
+        .home-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px;
         }
-        .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.4; }
-        .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--text-2); }
-        .empty-state p { font-size: 14px; max-width: 260px; margin: 0 auto; }
+        .home-nav .logo { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+        .home-nav .logo span { color: var(--green); }
 
-        /* ========== HOME VIEW ========== */
-        .home-header {
-            padding: 20px 20px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .hero {
+            background: var(--black); color: var(--white);
+            padding: 40px 24px 36px; margin: 0 16px; border-radius: var(--radius-lg);
         }
-        .home-header .logo {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
+        .hero h1 { font-size: 36px; font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 8px; }
+        .hero p { font-size: 15px; color: var(--gray-300); margin-bottom: 24px; }
+        .hero-inputs { display: flex; flex-direction: column; gap: 8px; }
+        .hero-input {
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.1); border-radius: var(--radius);
+            padding: 14px 16px; color: var(--white); font-size: 15px; cursor: pointer;
         }
-        .home-header .logo span { color: var(--primary); }
-        .user-toggle {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            background: var(--bg-card);
-            border-radius: var(--radius-full);
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-2);
-            border: 1px solid var(--border);
-            cursor: pointer;
-        }
-        .user-toggle:hover { border-color: var(--primary); }
+        .hero-input svg { width: 18px; height: 18px; color: var(--gray-300); flex-shrink: 0; }
+        .hero-input span { color: var(--gray-300); }
+        .hero-cta { margin-top: 16px; }
 
-        .home-hero {
-            padding: 28px 20px 24px;
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 28px 16px 16px;
         }
-        .home-hero h1 {
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.5px;
-            margin-bottom: 6px;
-        }
-        .home-hero p {
-            color: var(--text-3);
-            font-size: 15px;
-        }
+        .section-header h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+        .section-header a { font-size: 14px; font-weight: 600; color: var(--black); text-decoration: underline; }
 
-        .search-bar {
-            margin: 0 20px 24px;
-            position: relative;
+        /* Mode Cards */
+        .mode-cards { display: flex; gap: 12px; padding: 0 16px 8px; }
+        .mode-card {
+            flex: 1; padding: 20px 16px; border-radius: var(--radius-lg);
+            cursor: pointer; transition: all 0.15s; position: relative; overflow: hidden;
         }
-        .search-bar input {
-            width: 100%;
-            padding: 16px 16px 16px 48px;
-            background: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius);
-            color: var(--text);
-            font-size: 15px;
-            outline: none;
-            transition: all 0.2s;
+        .mode-card:active { transform: scale(0.98); }
+        .mode-card.black-card { background: var(--black); color: var(--white); }
+        .mode-card.pool-card { background: var(--green); color: var(--white); }
+        .mode-card .mode-icon { font-size: 28px; margin-bottom: 12px; }
+        .mode-card .mode-name { font-size: 18px; font-weight: 800; margin-bottom: 2px; }
+        .mode-card .mode-desc { font-size: 12px; opacity: 0.75; }
+        .mode-card .mode-arrow {
+            position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+            border-radius: 50%; background: rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center;
         }
-        .search-bar input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
-        .search-bar input::placeholder { color: var(--text-4); }
-        .search-bar svg {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            color: var(--text-3);
-        }
-
-        /* Tier Cards */
-        .tier-scroll {
-            display: flex;
-            gap: 12px;
-            padding: 0 20px 24px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .tier-scroll::-webkit-scrollbar { display: none; }
-
-        .tier-card {
-            flex-shrink: 0;
-            width: 140px;
-            padding: 20px 16px;
-            border-radius: var(--radius);
-            border: 1.5px solid var(--border);
-            background: var(--bg-card);
-            cursor: pointer;
-            transition: all 0.25s;
-            scroll-snap-align: start;
-            text-align: center;
-        }
-        .tier-card:hover { transform: translateY(-2px); }
-        .tier-card:active { transform: scale(0.97); }
-        .tier-card .tier-icon { font-size: 32px; margin-bottom: 10px; }
-        .tier-card .tier-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-        .tier-card .tier-price { font-size: 12px; color: var(--text-3); }
-        .tier-card.black { border-color: rgba(255, 215, 0, 0.3); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 215, 0, 0.05) 100%); }
-        .tier-card.black:hover { background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 215, 0, 0.12) 100%); border-color: var(--gold); }
-        .tier-card.pool { border-color: rgba(0, 212, 170, 0.3); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 170, 0.05) 100%); }
-        .tier-card.pool:hover { background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 170, 0.12) 100%); border-color: var(--accent); }
+        .mode-card .mode-arrow svg { width: 16px; height: 16px; }
 
         /* Barber Cards */
+        .barber-card-wrap { padding: 0 16px; }
         .barber-card {
-            display: flex;
-            gap: 14px;
-            padding: 16px;
-            cursor: pointer;
+            display: flex; gap: 14px; align-items: center;
+            padding: 16px 0; border-bottom: 1px solid var(--gray-100); cursor: pointer;
         }
-        .barber-card:active { background: var(--bg-card-hover); }
+        .barber-card:last-child { border-bottom: none; }
+        .barber-card:active { opacity: 0.7; }
         .barber-info { flex: 1; min-width: 0; }
-        .barber-name { font-size: 16px; font-weight: 600; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
-        .barber-specialty { font-size: 13px; color: var(--text-3); margin-bottom: 6px; }
-        .barber-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-3); }
-        .barber-meta .rating { color: var(--gold); font-weight: 600; }
-        .barber-price { font-weight: 700; color: var(--primary-light); margin-left: auto; font-size: 16px; align-self: center; }
+        .barber-name { font-size: 16px; font-weight: 700; margin-bottom: 1px; }
+        .barber-specialty { font-size: 13px; color: var(--gray-500); margin-bottom: 4px; }
+        .barber-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--gray-400); }
+        .barber-meta .rating { color: var(--black); font-weight: 600; }
+        .barber-price { font-weight: 700; font-size: 16px; text-align: right; }
+        .barber-price .pool-price { font-size: 12px; color: var(--green); font-weight: 600; }
 
-        .barber-list { display: flex; flex-direction: column; }
-        .barber-list .card + .card { margin-top: 10px; }
-
-        /* ========== SEARCH / EXPLORE VIEW ========== */
-        .explore-header {
-            padding: 20px 20px 16px;
-        }
-        .explore-header h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
-
-        .filter-bar {
-            display: flex;
-            gap: 8px;
-            padding: 0 20px 16px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
+        /* Explore */
+        .explore-top { padding: 16px 16px 12px; }
+        .explore-top h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; }
+        .search-wrap { padding: 0 16px 12px; position: relative; }
+        .search-wrap svg { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--gray-400); pointer-events: none; }
+        .search-wrap input { padding-left: 44px; }
+        .filter-bar { display: flex; gap: 8px; padding: 0 16px 16px; overflow-x: auto; scrollbar-width: none; }
         .filter-bar::-webkit-scrollbar { display: none; }
+        .sort-row { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 12px; font-size: 13px; color: var(--gray-500); }
+        .sort-row select { background: var(--gray-50); border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--black); }
 
-        .sort-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px 16px;
-            font-size: 13px;
-            color: var(--text-3);
-        }
-        .sort-row select {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text-2);
-            padding: 6px 10px;
-            font-size: 13px;
-            outline: none;
-        }
-
-        /* ========== BARBER PROFILE VIEW ========== */
+        /* Profile */
         .profile-back {
-            padding: 16px 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-2);
-            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 16px; font-size: 14px; font-weight: 600; color: var(--black); cursor: pointer;
         }
-        .profile-back:hover { color: var(--text); }
         .profile-back svg { width: 20px; height: 20px; }
-
-        .profile-hero {
-            text-align: center;
-            padding: 0 20px 24px;
-        }
+        .profile-hero { text-align: center; padding: 0 16px 24px; }
         .profile-hero .avatar { margin: 0 auto 16px; }
-        .profile-hero h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
-        .profile-hero .profile-specialty { font-size: 14px; color: var(--text-3); margin-bottom: 10px; }
-        .profile-stats {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-top: 16px;
-        }
-        .profile-stat { text-align: center; }
-        .profile-stat .stat-value { font-size: 20px; font-weight: 700; }
-        .profile-stat .stat-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+        .profile-hero h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 2px; }
+        .profile-hero .specialty { font-size: 14px; color: var(--gray-500); margin-bottom: 12px; }
+        .profile-stats { display: flex; justify-content: center; gap: 32px; }
+        .profile-stat .val { font-size: 22px; font-weight: 800; }
+        .profile-stat .lbl { font-size: 11px; color: var(--gray-400); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+        .profile-bio { padding: 0 16px 24px; font-size: 14px; color: var(--gray-600); line-height: 1.6; }
 
-        .profile-bio {
-            padding: 0 20px 24px;
-            font-size: 14px;
-            color: var(--text-2);
-            line-height: 1.6;
+        .pool-badge {
+            margin: 0 16px 16px; padding: 14px 16px; border-radius: var(--radius);
+            display: flex; align-items: center; gap: 12px; font-size: 13px;
         }
+        .pool-badge.available { background: var(--green-light); color: var(--green); }
+        .pool-badge.exclusive { background: var(--gray-50); color: var(--gray-600); }
 
-        .service-list { padding: 0 20px; }
         .service-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-            background: var(--bg-card);
-            border-radius: var(--radius-sm);
-            margin-bottom: 8px;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px; margin: 0 16px 8px; background: var(--gray-50);
+            border-radius: var(--radius); cursor: pointer; transition: all 0.15s;
+            border: 2px solid transparent;
         }
-        .service-item:hover { border-color: var(--primary); }
-        .service-item.selected { border-color: var(--primary); background: rgba(108, 99, 255, 0.08); }
-        .service-item .service-name { font-weight: 600; font-size: 15px; }
-        .service-item .service-duration { font-size: 12px; color: var(--text-3); margin-top: 2px; }
-        .service-item .service-price { font-weight: 700; font-size: 16px; color: var(--primary-light); }
+        .service-item:active { background: var(--gray-100); }
+        .service-item.selected { border-color: var(--black); background: var(--white); }
+        .service-item .svc-name { font-weight: 600; font-size: 15px; }
+        .service-item .svc-dur { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+        .service-item .svc-price { font-weight: 700; font-size: 16px; }
 
-        .profile-reviews { padding: 0 20px; }
         .review-card {
-            padding: 16px;
-            background: var(--bg-card);
-            border-radius: var(--radius-sm);
-            margin-bottom: 10px;
-            border: 1px solid var(--border);
+            padding: 16px; margin: 0 16px 8px; background: var(--gray-50); border-radius: var(--radius);
         }
         .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
         .review-name { font-weight: 600; font-size: 14px; }
-        .review-date { font-size: 12px; color: var(--text-4); margin-left: auto; }
-        .review-text { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+        .review-stars { color: var(--black); font-size: 12px; }
+        .review-date { font-size: 12px; color: var(--gray-400); margin-left: auto; }
+        .review-text { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
 
         .book-bar {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 480px;
-            padding: 16px 20px calc(16px + var(--safe-bottom));
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border);
-            z-index: 80;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 480px;
+            padding: 12px 16px calc(12px + var(--safe-bottom));
+            background: var(--white); border-top: 1px solid var(--gray-100); z-index: 80;
+            display: flex; align-items: center; gap: 12px;
         }
-        .book-bar .book-price { font-size: 13px; color: var(--text-3); }
-        .book-bar .book-price strong { font-size: 22px; color: var(--text); display: block; }
+        .book-bar .price-col { }
+        .book-bar .price-label { font-size: 12px; color: var(--gray-400); }
+        .book-bar .price-val { font-size: 22px; font-weight: 800; }
 
-        /* ========== BOOKING VIEW ========== */
-        .booking-view { padding-bottom: 100px; }
-        .booking-steps {
-            display: flex;
-            gap: 4px;
-            padding: 0 20px 20px;
-        }
-        .booking-step {
-            flex: 1;
-            height: 3px;
-            border-radius: 2px;
-            background: var(--border);
-        }
-        .booking-step.completed { background: var(--primary); }
-        .booking-step.current { background: var(--primary-light); }
+        /* Booking */
+        .booking-steps { display: flex; gap: 4px; padding: 0 16px 20px; }
+        .booking-step { flex: 1; height: 4px; border-radius: 2px; background: var(--gray-100); }
+        .booking-step.completed { background: var(--black); }
+        .booking-step.current { background: var(--gray-300); }
 
-        .time-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            padding: 0 20px;
-        }
-        .time-slot {
-            padding: 12px;
-            text-align: center;
-            background: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .time-slot:hover { border-color: var(--primary); }
-        .time-slot.selected { background: var(--primary); border-color: var(--primary); color: white; }
-        .time-slot.unavailable { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
-
-        .date-scroll {
-            display: flex;
-            gap: 8px;
-            padding: 0 20px 20px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
+        .date-scroll { display: flex; gap: 8px; padding: 0 16px 20px; overflow-x: auto; scrollbar-width: none; }
         .date-scroll::-webkit-scrollbar { display: none; }
         .date-item {
-            flex-shrink: 0;
-            width: 64px;
-            padding: 12px 8px;
-            text-align: center;
-            background: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: all 0.2s;
+            flex-shrink: 0; width: 64px; padding: 12px 8px; text-align: center;
+            background: var(--gray-50); border: 2px solid transparent; border-radius: var(--radius);
+            cursor: pointer; transition: all 0.15s;
         }
-        .date-item:hover { border-color: var(--primary); }
-        .date-item.selected { background: var(--primary); border-color: var(--primary); }
-        .date-item .day-name { font-size: 11px; color: var(--text-3); text-transform: uppercase; font-weight: 600; }
-        .date-item.selected .day-name { color: rgba(255,255,255,0.8); }
-        .date-item .day-num { font-size: 20px; font-weight: 700; margin-top: 4px; }
+        .date-item.selected { border-color: var(--black); background: var(--white); }
+        .date-item .day-name { font-size: 11px; color: var(--gray-400); text-transform: uppercase; font-weight: 700; }
+        .date-item .day-num { font-size: 20px; font-weight: 800; margin-top: 4px; }
+
+        .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; }
+        .time-slot {
+            padding: 14px; text-align: center; background: var(--gray-50);
+            border: 2px solid transparent; border-radius: var(--radius);
+            font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+        }
+        .time-slot.selected { border-color: var(--black); background: var(--white); }
+        .time-slot.unavailable { opacity: 0.25; pointer-events: none; text-decoration: line-through; }
 
         .booking-summary {
-            margin: 0 20px;
-            padding: 20px;
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
+            margin: 0 16px; padding: 20px; background: var(--gray-50); border-radius: var(--radius-lg);
         }
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            font-size: 14px;
-        }
-        .summary-row .label { color: var(--text-3); }
-        .summary-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 16px; font-weight: 700; font-size: 16px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+        .summary-row .label { color: var(--gray-500); }
+        .summary-row.total { border-top: 1px solid var(--gray-200); margin-top: 8px; padding-top: 16px; font-weight: 800; font-size: 18px; }
+        .summary-row .savings { color: var(--green); font-weight: 600; }
 
-        .booking-address {
-            margin: 16px 20px 0;
+        .group-picker { display: flex; gap: 12px; justify-content: center; padding: 0 16px; margin-bottom: 24px; }
+        .group-opt {
+            width: 80px; height: 80px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; background: var(--gray-50);
+            border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; transition: all 0.15s;
         }
+        .group-opt.selected { border-color: var(--black); background: var(--white); }
+        .group-opt .g-num { font-size: 28px; font-weight: 900; }
+        .group-opt .g-lbl { font-size: 11px; color: var(--gray-400); font-weight: 600; }
 
-        /* ========== BOOKINGS LIST VIEW ========== */
-        .booking-list-item {
-            padding: 16px;
+        .price-breakdown {
+            margin: 0 16px; padding: 24px; background: var(--gray-50); border-radius: var(--radius-lg); text-align: center;
         }
-        .booking-list-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-        .booking-list-details { flex: 1; }
-        .booking-list-details h4 { font-size: 15px; font-weight: 600; }
-        .booking-list-details p { font-size: 12px; color: var(--text-3); }
-        .booking-status {
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            font-size: 11px;
-            font-weight: 600;
-        }
-        .booking-status.confirmed { background: rgba(0, 212, 170, 0.15); color: var(--accent); }
-        .booking-status.pending { background: rgba(255, 165, 2, 0.15); color: var(--warning); }
-        .booking-status.completed { background: rgba(108, 99, 255, 0.15); color: var(--primary-light); }
-        .booking-status.cancelled { background: rgba(255, 71, 87, 0.15); color: var(--danger); }
-        .booking-list-meta {
-            display: flex;
-            gap: 16px;
-            font-size: 12px;
-            color: var(--text-3);
-        }
-        .booking-list-meta span { display: flex; align-items: center; gap: 4px; }
+        .price-breakdown .old-price { font-size: 16px; text-decoration: line-through; color: var(--gray-400); }
+        .price-breakdown .new-price { font-size: 36px; font-weight: 900; color: var(--green); margin: 4px 0; }
+        .price-breakdown .per-person { font-size: 13px; color: var(--gray-500); }
+        .price-breakdown .total-line { font-size: 14px; color: var(--gray-600); margin-top: 8px; }
+        .price-breakdown .save-line { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 4px; }
 
-        /* ========== BARBER DASHBOARD VIEW ========== */
-        .dash-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            padding: 0 20px 24px;
-        }
-        .dash-stat {
-            padding: 18px 16px;
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-        }
-        .dash-stat .stat-label { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
-        .dash-stat .stat-value { font-size: 24px; font-weight: 800; }
-        .dash-stat .stat-change { font-size: 11px; color: var(--accent); margin-top: 2px; }
+        /* Bookings List */
+        .switch-bar { display: flex; background: var(--gray-50); border-radius: var(--radius-full); padding: 3px; margin: 0 16px 16px; }
+        .switch-opt { flex: 1; padding: 10px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-align: center; color: var(--gray-400); transition: all 0.2s; }
+        .switch-opt.active { background: var(--black); color: var(--white); }
 
-        .upcoming-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px;
+        .booking-item {
+            padding: 16px; margin: 0 16px 8px; background: var(--gray-50); border-radius: var(--radius);
         }
-        .upcoming-time {
-            text-align: center;
-            min-width: 50px;
-        }
-        .upcoming-time .time { font-size: 14px; font-weight: 700; }
-        .upcoming-time .period { font-size: 11px; color: var(--text-3); }
-        .upcoming-details { flex: 1; }
-        .upcoming-details h4 { font-size: 15px; font-weight: 600; }
-        .upcoming-details p { font-size: 12px; color: var(--text-3); }
-        .upcoming-actions {
-            display: flex;
-            gap: 6px;
-        }
-        .action-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            transition: all 0.2s;
-        }
-        .action-btn:hover { border-color: var(--primary); background: rgba(108, 99, 255, 0.1); }
-        .action-btn svg { width: 16px; height: 16px; }
+        .booking-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .booking-details { flex: 1; }
+        .booking-details h4 { font-size: 15px; font-weight: 700; }
+        .booking-details p { font-size: 12px; color: var(--gray-500); }
+        .status-pill { padding: 4px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .status-pill.confirmed { background: var(--green-light); color: var(--green); }
+        .status-pill.pending { background: #fff3e0; color: #e65100; }
+        .status-pill.completed { background: var(--gray-100); color: var(--gray-600); }
+        .booking-meta { display: flex; gap: 16px; font-size: 12px; color: var(--gray-400); }
 
-        .earnings-chart {
-            padding: 0 20px 24px;
+        /* Dashboard */
+        .dash-greeting { padding: 16px 16px 4px; }
+        .dash-greeting p { font-size: 14px; color: var(--gray-400); }
+        .dash-greeting h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; }
+        .dash-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 16px; }
+        .dash-stat { padding: 20px 16px; background: var(--gray-50); border-radius: var(--radius-lg); }
+        .dash-stat .s-label { font-size: 12px; color: var(--gray-400); font-weight: 500; margin-bottom: 4px; }
+        .dash-stat .s-value { font-size: 28px; font-weight: 900; }
+        .dash-stat .s-change { font-size: 12px; color: var(--green); font-weight: 600; margin-top: 2px; }
+        .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 100px; padding: 0 16px; }
+        .chart-bar { flex: 1; background: var(--black); border-radius: 4px 4px 0 0; min-height: 6px; }
+        .chart-labels { display: flex; gap: 6px; padding: 6px 16px 0; }
+        .chart-labels span { flex: 1; text-align: center; font-size: 10px; color: var(--gray-400); font-weight: 600; }
+        .sched-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px; margin: 0 16px 6px; background: var(--gray-50); border-radius: var(--radius);
         }
-        .chart-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 6px;
-            height: 120px;
-            padding-top: 10px;
-        }
-        .chart-bar {
-            flex: 1;
-            background: var(--primary);
-            border-radius: 4px 4px 0 0;
-            min-height: 8px;
-            transition: all 0.3s;
-            position: relative;
-        }
-        .chart-bar:hover { opacity: 0.8; }
-        .chart-labels {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-        }
-        .chart-labels span {
-            flex: 1;
-            text-align: center;
-            font-size: 10px;
-            color: var(--text-4);
-        }
+        .sched-time { text-align: center; min-width: 44px; }
+        .sched-time .t { font-size: 14px; font-weight: 800; }
+        .sched-time .p { font-size: 10px; color: var(--gray-400); }
+        .sched-info { flex: 1; }
+        .sched-info h4 { font-size: 14px; font-weight: 700; }
+        .sched-info p { font-size: 12px; color: var(--gray-500); }
 
-        /* Confirmation modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 100;
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-        }
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
         .modal-overlay.active { display: flex; }
         .modal-content {
-            width: 100%;
-            max-width: 480px;
-            background: var(--bg-card);
-            border-radius: var(--radius) var(--radius) 0 0;
+            width: 100%; max-width: 480px; background: var(--white);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
             padding: 32px 24px calc(24px + var(--safe-bottom));
-            animation: slideUp 0.3s ease;
-            text-align: center;
+            animation: slideUp 0.3s ease; text-align: center;
         }
-        .modal-content .check-circle {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: rgba(0, 212, 170, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-        }
-        .modal-content .check-circle svg { width: 36px; height: 36px; color: var(--accent); }
-        .modal-content h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-        .modal-content p { color: var(--text-3); font-size: 14px; margin-bottom: 24px; }
+        .modal-check { width: 64px; height: 64px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .modal-check svg { width: 32px; height: 32px; color: var(--green); }
+        .modal-content h3 { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+        .modal-content p { color: var(--gray-500); font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
 
-        /* Responsive */
-        @media (max-width: 380px) {
-            .home-hero h1 { font-size: 24px; }
-            .tier-card { width: 120px; padding: 16px 12px; }
-        }
-
-        /* Switch toggle */
-        .switch-container {
-            display: flex;
-            background: var(--bg-card);
-            border-radius: var(--radius-full);
-            border: 1px solid var(--border);
-            padding: 3px;
-            margin: 0 20px 20px;
-        }
-        .switch-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: var(--radius-full);
-            font-size: 13px;
-            font-weight: 600;
-            text-align: center;
-            transition: all 0.25s;
-            color: var(--text-3);
-        }
-        .switch-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Location display */
-        .location-bar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 20px 16px;
-            font-size: 13px;
-            color: var(--text-3);
-            cursor: pointer;
-        }
-        .location-bar svg { width: 16px; height: 16px; color: var(--primary); }
-        .location-bar:hover { color: var(--text-2); }
-
-        /* Toast */
         .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: var(--bg-card);
-            border: 1px solid var(--accent);
-            border-radius: var(--radius);
-            padding: 14px 24px;
-            font-size: 14px;
-            font-weight: 500;
-            z-index: 200;
-            transition: transform 0.3s ease;
-            max-width: 360px;
-            text-align: center;
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+            background: var(--black); color: var(--white); border-radius: var(--radius-full);
+            padding: 14px 24px; font-size: 14px; font-weight: 600; z-index: 200;
+            transition: transform 0.3s ease; max-width: 340px; text-align: center;
         }
         .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--gray-400); }
+        .empty-state h3 { font-size: 18px; color: var(--gray-600); margin-bottom: 8px; }
+        .empty-state p { font-size: 14px; }
     </style>
 </head>
 <body>
 <div class="app" id="app">
 
-    <!-- ========== HOME VIEW ========== -->
+    <!-- HOME -->
     <div class="view active" id="view-home">
-        <div class="home-header">
-            <div class="logo">Fade<span>Craft</span></div>
-            <button class="user-toggle" onclick="toggleMode()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="home-nav">
+            <div class="logo">Fade<span>x</span></div>
+            <button class="btn btn-sm btn-outline" onclick="toggleMode()" id="mode-toggle-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                 <span id="mode-label">Client</span>
             </button>
         </div>
 
-        <div class="home-hero">
-            <h1>Your barber,<br>on demand.</h1>
-            <p>Premium cuts delivered to your door</p>
-        </div>
-
-        <div class="search-bar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" placeholder="Search barbers, styles, services..." id="home-search" onfocus="navigateTo('explore')">
-        </div>
-
-        <div class="location-bar" onclick="showToast('Location updated to current position')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>San Francisco, CA</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </div>
-
-        <div class="section-pad"><h3 class="section-title">How do you want to book?</h3></div>
-
-        <div style="display:flex;gap:12px;padding:0 20px 24px;">
-            <div class="tier-card black" style="flex:1;width:auto;" onclick="selectBookingMode('black')">
-                <div class="tier-icon">&#128081;</div>
-                <div class="tier-name" style="color: var(--gold);">FadeCraft Black</div>
-                <div class="tier-price">Solo VIP Experience</div>
-                <div style="font-size:11px;color:var(--text-3);margin-top:6px;">1-on-1 with your barber</div>
+        <div class="hero">
+            <h1>Go fresh with Fadex</h1>
+            <p>Your barber, delivered to your door</p>
+            <div class="hero-inputs">
+                <div class="hero-input" onclick="navigateTo('explore')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <span>Search barbers, styles...</span>
+                </div>
+                <div class="hero-input" onclick="showToast('Location updated')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>San Francisco, CA</span>
+                </div>
             </div>
-            <div class="tier-card pool" style="flex:1;width:auto;" onclick="selectBookingMode('pool')">
-                <div class="tier-icon">&#128101;</div>
-                <div class="tier-name" style="color: var(--accent);">FadeCraft Pool</div>
-                <div class="tier-price">Group Discount</div>
-                <div style="font-size:11px;color:var(--text-3);margin-top:6px;">3-5 people, save 20%</div>
+            <div class="hero-cta">
+                <button class="btn btn-white btn-block" onclick="navigateTo('explore')">See barbers</button>
             </div>
         </div>
 
-        <div class="section-pad">
-            <h3 class="section-title">Top barbers near you</h3>
+        <div class="section-header"><h2>Barbers near you</h2></div>
+        <div class="live-map" id="live-map">
+            <div class="map-streets"></div>
+            <div class="map-blocks">
+                <div class="map-block" style="top:5%;left:3%;width:24%;height:12%;"></div>
+                <div class="map-block" style="top:5%;left:33%;width:14%;height:12%;"></div>
+                <div class="map-block" style="top:5%;left:73%;width:24%;height:12%;"></div>
+                <div class="map-block" style="top:23%;left:3%;width:24%;height:14%;"></div>
+                <div class="map-block" style="top:23%;left:33%;width:14%;height:14%;"></div>
+                <div class="map-block" style="top:23%;left:53%;width:14%;height:14%;"></div>
+                <div class="map-block" style="top:23%;left:73%;width:24%;height:14%;"></div>
+                <div class="map-block" style="top:43%;left:3%;width:24%;height:14%;"></div>
+                <div class="map-block" style="top:43%;left:53%;width:14%;height:14%;"></div>
+                <div class="map-block" style="top:43%;left:73%;width:24%;height:14%;"></div>
+                <div class="map-block" style="top:63%;left:3%;width:24%;height:14%;"></div>
+                <div class="map-block" style="top:63%;left:33%;width:14%;height:14%;"></div>
+                <div class="map-block" style="top:63%;left:53%;width:44%;height:14%;"></div>
+                <div class="map-block" style="top:83%;left:3%;width:44%;height:12%;"></div>
+                <div class="map-block" style="top:83%;left:53%;width:14%;height:12%;"></div>
+                <div class="map-block" style="top:83%;left:73%;width:24%;height:12%;"></div>
+            </div>
+            <div class="map-you">
+                <div class="map-you-pulse"></div>
+                <div class="map-you-dot"></div>
+                <div class="map-you-label">You</div>
+            </div>
+            <div id="map-barbers"></div>
+            <div class="map-overlay-bottom">
+                <div class="map-count"><span id="map-barber-count">0</span> barbers nearby</div>
+                <button class="btn btn-sm btn-black" onclick="navigateTo('explore')">See all</button>
+            </div>
         </div>
 
-        <div class="barber-list section-pad" id="home-barber-list"></div>
+        <div class="section-header"><h2>Book your way</h2></div>
+        <div class="mode-cards">
+            <div class="mode-card black-card" onclick="selectBookingMode('black')">
+                <div class="mode-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                <div class="mode-icon">&#128081;</div>
+                <div class="mode-name">Black</div>
+                <div class="mode-desc">Solo VIP<br>1-on-1 experience</div>
+            </div>
+            <div class="mode-card pool-card" onclick="selectBookingMode('pool')">
+                <div class="mode-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                <div class="mode-icon">&#128101;</div>
+                <div class="mode-name">Pool</div>
+                <div class="mode-desc">3-5 people<br>Save 20% each</div>
+            </div>
+        </div>
+
+        <div class="section-header"><h2>Top barbers</h2><a onclick="navigateTo('explore')">See all</a></div>
+        <div class="barber-card-wrap" id="home-barber-list"></div>
     </div>
 
-    <!-- ========== EXPLORE VIEW ========== -->
+    <!-- EXPLORE -->
     <div class="view" id="view-explore">
-        <div class="explore-header">
-            <h2>Explore</h2>
-            <p style="color: var(--text-3); font-size: 14px;">Find your perfect barber</p>
-        </div>
-
-        <div class="search-bar">
+        <div class="explore-top"><h1>Explore</h1></div>
+        <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" placeholder="Search barbers, styles..." id="explore-search" oninput="filterBarbers()">
+            <input class="input-field" type="text" placeholder="Search barbers, styles..." id="explore-search" oninput="filterBarbers()">
         </div>
-
         <div class="filter-bar" id="filter-bar">
-            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All Barbers</button>
+            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All</button>
             <button class="chip" data-filter="black" onclick="setFilter('black', this)">&#128081; Black</button>
             <button class="chip" data-filter="pool" onclick="setFilter('pool', this)">&#128101; Pool</button>
         </div>
-
         <div class="sort-row">
-            <span id="result-count">12 barbers found</span>
+            <span id="result-count">12 barbers</span>
             <select id="sort-select" onchange="filterBarbers()">
                 <option value="rating">Top Rated</option>
                 <option value="price-low">Price: Low to High</option>
@@ -849,11 +533,10 @@
                 <option value="distance">Nearest</option>
             </select>
         </div>
-
-        <div class="barber-list section-pad" id="explore-barber-list"></div>
+        <div class="barber-card-wrap" id="explore-barber-list"></div>
     </div>
 
-    <!-- ========== BARBER PROFILE VIEW ========== -->
+    <!-- PROFILE -->
     <div class="view" id="view-profile">
         <div class="profile-back" onclick="goBack()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -862,126 +545,71 @@
         <div class="profile-hero">
             <div class="avatar avatar-lg" id="profile-avatar"></div>
             <h2 id="profile-name"></h2>
-            <p class="profile-specialty" id="profile-specialty"></p>
-            <span class="badge" id="profile-badge"></span>
+            <p class="specialty" id="profile-specialty"></p>
             <div class="profile-stats">
-                <div class="profile-stat">
-                    <div class="stat-value" id="profile-rating"></div>
-                    <div class="stat-label">Rating</div>
-                </div>
-                <div class="profile-stat">
-                    <div class="stat-value" id="profile-cuts"></div>
-                    <div class="stat-label">Cuts</div>
-                </div>
-                <div class="profile-stat">
-                    <div class="stat-value" id="profile-years"></div>
-                    <div class="stat-label">Years</div>
-                </div>
+                <div class="profile-stat"><div class="val" id="profile-rating"></div><div class="lbl">Rating</div></div>
+                <div class="profile-stat"><div class="val" id="profile-cuts"></div><div class="lbl">Cuts</div></div>
+                <div class="profile-stat"><div class="val" id="profile-years"></div><div class="lbl">Years</div></div>
             </div>
         </div>
-
         <p class="profile-bio" id="profile-bio"></p>
-
         <div id="profile-pool-info"></div>
-        <div class="section-pad"><h3 class="section-title">Services</h3></div>
-        <div class="service-list" id="profile-services"></div>
-
-        <div class="section-pad" style="margin-top: 24px;"><h3 class="section-title">Reviews</h3></div>
-        <div class="profile-reviews" id="profile-reviews"></div>
-
+        <div class="section-header"><h2>Services</h2></div>
+        <div id="profile-services"></div>
+        <div class="section-header"><h2>Reviews</h2></div>
+        <div id="profile-reviews"></div>
         <div class="book-bar" id="book-bar">
-            <div class="book-price">
-                <span>Starting at</span>
-                <strong id="book-price-value">$0</strong>
-            </div>
-            <button class="btn btn-primary" style="flex:1;" onclick="startBooking()">Book Now</button>
+            <div class="price-col"><div class="price-label">From</div><div class="price-val" id="book-price-value">$0</div></div>
+            <button class="btn btn-black" style="flex:1;" onclick="startBooking()">Book now</button>
         </div>
     </div>
 
-    <!-- ========== BOOKING VIEW ========== -->
-    <div class="view booking-view" id="view-booking">
+    <!-- BOOKING -->
+    <div class="view" id="view-booking" style="padding-bottom:100px;">
         <div class="profile-back" onclick="goBack()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
             Back
         </div>
-
-        <div class="section-pad"><h3 class="section-title" id="booking-title">Select a Service</h3></div>
-        <div class="booking-steps" id="booking-steps">
-            <div class="booking-step current"></div>
-            <div class="booking-step"></div>
-            <div class="booking-step"></div>
-            <div class="booking-step"></div>
-        </div>
-
+        <div class="section-pad"><h2 style="font-size:24px;font-weight:900;margin-bottom:4px;" id="booking-title">Select a service</h2></div>
+        <div class="booking-steps" id="booking-steps"></div>
         <div id="booking-content"></div>
-
         <div class="book-bar">
-            <button class="btn btn-outline" style="flex:0.5;" onclick="prevBookingStep()" id="booking-back-btn">Back</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="nextBookingStep()" id="booking-next-btn">Continue</button>
+            <button class="btn btn-outline" style="flex:0.4;" onclick="prevBookingStep()" id="booking-back-btn">Back</button>
+            <button class="btn btn-black" style="flex:1;" onclick="nextBookingStep()" id="booking-next-btn">Continue</button>
         </div>
     </div>
 
-    <!-- ========== MY BOOKINGS VIEW ========== -->
+    <!-- BOOKINGS LIST -->
     <div class="view" id="view-bookings">
-        <div class="explore-header">
-            <h2>My Bookings</h2>
+        <div class="explore-top"><h1>My Bookings</h1></div>
+        <div class="switch-bar">
+            <button class="switch-opt active" onclick="switchBookingTab('upcoming', this)">Upcoming</button>
+            <button class="switch-opt" onclick="switchBookingTab('past', this)">Past</button>
         </div>
-
-        <div class="switch-container">
-            <button class="switch-btn active" onclick="switchBookingTab('upcoming', this)">Upcoming</button>
-            <button class="switch-btn" onclick="switchBookingTab('past', this)">Past</button>
-        </div>
-
-        <div class="barber-list section-pad" id="bookings-list"></div>
+        <div id="bookings-list"></div>
     </div>
 
-    <!-- ========== BARBER DASHBOARD VIEW ========== -->
+    <!-- DASHBOARD -->
     <div class="view" id="view-dashboard">
-        <div class="home-header" style="margin-bottom: 20px;">
-            <div>
-                <p style="font-size: 14px; color: var(--text-3);">Welcome back,</p>
-                <h2 style="font-size: 22px; font-weight: 800;">Marcus</h2>
-            </div>
-            <button class="user-toggle" onclick="toggleMode()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Switch to Client
-            </button>
+        <div class="home-nav">
+            <div class="logo">Fade<span>x</span></div>
+            <button class="btn btn-sm btn-outline" onclick="toggleMode()">Switch to Client</button>
         </div>
-
+        <div class="dash-greeting"><p>Welcome back,</p><h1>Marcus</h1></div>
         <div class="dash-stats">
-            <div class="dash-stat">
-                <div class="stat-label">Today's Earnings</div>
-                <div class="stat-value">$285</div>
-                <div class="stat-change">+12% from yesterday</div>
-            </div>
-            <div class="dash-stat">
-                <div class="stat-label">Appointments</div>
-                <div class="stat-value">6</div>
-                <div class="stat-change">2 remaining</div>
-            </div>
-            <div class="dash-stat">
-                <div class="stat-label">Rating</div>
-                <div class="stat-value">4.9</div>
-                <div class="stat-change">+0.1 this week</div>
-            </div>
-            <div class="dash-stat">
-                <div class="stat-label">Total Clients</div>
-                <div class="stat-value">847</div>
-                <div class="stat-change">+23 this month</div>
-            </div>
+            <div class="dash-stat"><div class="s-label">Today's Earnings</div><div class="s-value">$285</div><div class="s-change">+12%</div></div>
+            <div class="dash-stat"><div class="s-label">Appointments</div><div class="s-value">6</div><div class="s-change">2 left</div></div>
+            <div class="dash-stat"><div class="s-label">Rating</div><div class="s-value">4.9</div><div class="s-change">+0.1</div></div>
+            <div class="dash-stat"><div class="s-label">Clients</div><div class="s-value">847</div><div class="s-change">+23</div></div>
         </div>
-
-        <div class="section-pad"><h3 class="section-title">This Week's Earnings</h3></div>
-        <div class="earnings-chart">
-            <div class="chart-bars" id="earnings-chart"></div>
-            <div class="chart-labels" id="chart-labels"></div>
-        </div>
-
-        <div class="section-pad"><h3 class="section-title">Today's Schedule</h3></div>
-        <div class="barber-list section-pad" id="dashboard-schedule"></div>
+        <div class="section-header"><h2>This week</h2></div>
+        <div class="chart-bars" id="earnings-chart"></div>
+        <div class="chart-labels" id="chart-labels"></div>
+        <div class="section-header"><h2>Today's schedule</h2></div>
+        <div id="dashboard-schedule"></div>
     </div>
 
-    <!-- Bottom Navigation -->
+    <!-- NAV -->
     <nav class="bottom-nav" id="bottom-nav">
         <button class="nav-item active" onclick="navigateTo('home')" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -992,1001 +620,299 @@
             Explore
         </button>
         <button class="nav-item" onclick="navigateTo('bookings')" data-view="bookings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Bookings
         </button>
-        <button class="nav-item" onclick="navigateTo('profile-settings')" data-view="profile-settings">
+        <button class="nav-item" onclick="showToast('Profile coming soon')" data-view="profile-settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             Profile
         </button>
     </nav>
 
-    <!-- Confirmation Modal -->
+    <!-- MODAL -->
     <div class="modal-overlay" id="confirmation-modal">
         <div class="modal-content">
-            <div class="check-circle">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3>Booking Confirmed!</h3>
+            <div class="modal-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <h3>You're booked!</h3>
             <p id="modal-details"></p>
-            <button class="btn btn-primary btn-block" onclick="closeModal(); navigateTo('bookings');">View My Bookings</button>
-            <button class="btn btn-outline btn-block" style="margin-top: 10px;" onclick="closeModal(); navigateTo('home');">Back to Home</button>
+            <button class="btn btn-black btn-block" onclick="closeModal(); navigateTo('bookings');">View bookings</button>
+            <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="closeModal(); navigateTo('home');">Back home</button>
         </div>
     </div>
-
-    <!-- Toast -->
     <div class="toast" id="toast"></div>
 </div>
 
 <script>
-// ========== DATA ==========
 const POOL_DISCOUNT = 0.20;
-
 const barbers = [
-    {
-        id: 1,
-        name: "Marcus Johnson",
-        initials: "MJ",
-        specialty: "Fades & Tapers",
-        tier: "black",
-        poolAvailable: true,
-        maxGroupSize: 4,
-        rating: 4.9,
-        reviews: 312,
-        cuts: 2847,
-        years: 8,
-        distance: 0.8,
-        bio: "Award-winning barber specializing in precision fades and creative designs. Featured in GQ and Barber Magazine. I bring the full shop experience to your doorstep with premium tools and products.",
-        services: [
-            { name: "Skin Fade", duration: "45 min", price: 55 },
-            { name: "Fade + Beard Sculpt", duration: "60 min", price: 75 },
-            { name: "Full Grooming Package", duration: "90 min", price: 110 },
-            { name: "Kids Cut", duration: "30 min", price: 35 }
-        ],
-        reviewsList: [
-            { name: "James R.", rating: 5, date: "2 days ago", text: "Marcus is incredible. Best fade I've ever had, and he came right to my place. The convenience is unmatched." },
-            { name: "David K.", rating: 5, date: "1 week ago", text: "Been going to Marcus for 6 months now. Consistently perfect cuts every single time." },
-            { name: "Tyler W.", rating: 4, date: "2 weeks ago", text: "Great attention to detail. Takes his time to get it right. Highly recommend the grooming package." }
-        ]
-    },
-    {
-        id: 2,
-        name: "Andre Williams",
-        initials: "AW",
-        specialty: "Classic Cuts & Styling",
-        tier: "black",
-        poolAvailable: true,
-        maxGroupSize: 5,
-        rating: 4.7,
-        reviews: 189,
-        cuts: 1520,
-        years: 5,
-        distance: 1.2,
-        bio: "Classically trained barber who brings old-school technique with modern style. Specializing in clean cuts, razor lineups, and gentlemen's grooming. Your satisfaction is my reputation.",
-        services: [
-            { name: "Classic Haircut", duration: "30 min", price: 35 },
-            { name: "Haircut + Lineup", duration: "40 min", price: 45 },
-            { name: "Hot Towel Shave", duration: "30 min", price: 40 },
-            { name: "Cut + Shave Combo", duration: "60 min", price: 70 }
-        ],
-        reviewsList: [
-            { name: "Mike L.", rating: 5, date: "3 days ago", text: "Andre gives the cleanest lineups in the city. Always on time and super professional." },
-            { name: "Chris P.", rating: 4, date: "1 week ago", text: "Solid cuts every time. The hot towel shave is a great experience." }
-        ]
-    },
-    {
-        id: 3,
-        name: "DeShawn Carter",
-        initials: "DC",
-        specialty: "Budget Fades & Buzz Cuts",
-        tier: "pool",
-        poolAvailable: true,
-        maxGroupSize: 5,
-        rating: 4.5,
-        reviews: 97,
-        cuts: 680,
-        years: 3,
-        distance: 0.5,
-        bio: "Group booking specialist. I love cutting for crews -- bring the boys through and everyone saves. Quality cuts at affordable prices, especially when you roll deep.",
-        services: [
-            { name: "Basic Buzz Cut", duration: "20 min", price: 20 },
-            { name: "Standard Fade", duration: "30 min", price: 25 },
-            { name: "Fade + Lineup", duration: "35 min", price: 30 },
-            { name: "Kids Cut", duration: "20 min", price: 15 }
-        ],
-        reviewsList: [
-            { name: "Alex T.", rating: 5, date: "1 day ago", text: "Booked DeShawn for me and 4 friends. Everyone looked fresh and we saved a ton." },
-            { name: "Brandon S.", rating: 4, date: "5 days ago", text: "Great for group bookings. Fast, efficient, and the discount is real." }
-        ]
-    },
-    {
-        id: 4,
-        name: "Kai Nakamura",
-        initials: "KN",
-        specialty: "Luxury Grooming & Design",
-        tier: "black",
-        poolAvailable: false,
-        maxGroupSize: 1,
-        rating: 5.0,
-        reviews: 156,
-        cuts: 1200,
-        years: 12,
-        distance: 2.1,
-        bio: "Celebrity barber and master groomer. Trained in Tokyo and Los Angeles. I provide a luxury 1-on-1 grooming experience with premium organic products. Each appointment is a curated VIP experience -- no groups, just you.",
-        services: [
-            { name: "Signature Cut", duration: "60 min", price: 85 },
-            { name: "Executive Package", duration: "90 min", price: 130 },
-            { name: "Hair Design Art", duration: "75 min", price: 110 },
-            { name: "VIP Full Service", duration: "120 min", price: 200 }
-        ],
-        reviewsList: [
-            { name: "Ryan O.", rating: 5, date: "4 days ago", text: "Worth every penny. Kai is an artist. The VIP package with hot towels and scalp massage is next level." },
-            { name: "Steven M.", rating: 5, date: "1 week ago", text: "Best barber experience I've ever had. Period. The attention to detail is unreal." },
-            { name: "Jason H.", rating: 5, date: "2 weeks ago", text: "Kai literally changed my life. My confidence went through the roof after my first cut." }
-        ]
-    },
-    {
-        id: 5,
-        name: "Tony Reyes",
-        initials: "TR",
-        specialty: "Fades & Beard Work",
-        tier: "black",
-        poolAvailable: true,
-        maxGroupSize: 4,
-        rating: 4.8,
-        reviews: 234,
-        cuts: 1890,
-        years: 6,
-        distance: 1.5,
-        bio: "Specializing in all types of fades and expert beard work. I take pride in creating personalized looks that match your style and face shape. Book solo for the VIP treatment, or bring your crew for group rates.",
-        services: [
-            { name: "Drop Fade", duration: "35 min", price: 38 },
-            { name: "Beard Trim & Shape", duration: "25 min", price: 28 },
-            { name: "Fade + Beard Combo", duration: "50 min", price: 58 },
-            { name: "Design Cut", duration: "45 min", price: 50 }
-        ],
-        reviewsList: [
-            { name: "Carlos M.", rating: 5, date: "2 days ago", text: "Tony is the man! Best beard work I've ever gotten. He really understands face shapes." },
-            { name: "Ahmad J.", rating: 5, date: "6 days ago", text: "Consistent quality every single time. My go-to barber for fades." }
-        ]
-    },
-    {
-        id: 6,
-        name: "Jaylen Brooks",
-        initials: "JB",
-        specialty: "Group Cuts & Touch-Ups",
-        tier: "pool",
-        poolAvailable: true,
-        maxGroupSize: 5,
-        rating: 4.4,
-        reviews: 63,
-        cuts: 410,
-        years: 2,
-        distance: 0.3,
-        bio: "The group booking king. I specialize in getting whole crews looking fresh fast. Grab 3-5 of your boys, book a Pool session, and everybody saves. Mobile and always ready.",
-        services: [
-            { name: "Quick Buzz", duration: "15 min", price: 15 },
-            { name: "Shape Up", duration: "20 min", price: 20 },
-            { name: "Basic Fade", duration: "25 min", price: 22 },
-            { name: "Lineup Touch-Up", duration: "15 min", price: 12 }
-        ],
-        reviewsList: [
-            { name: "Kevin D.", rating: 4, date: "3 days ago", text: "Booked Jaylen for a group of 5 before a wedding. Fast, affordable, everyone looked great." },
-            { name: "Marcus B.", rating: 5, date: "1 week ago", text: "Best deal in the city for group cuts. We all saved 20%." }
-        ]
-    },
-    {
-        id: 7,
-        name: "Victor Osei",
-        initials: "VO",
-        specialty: "Afro Textures & Natural Hair",
-        tier: "black",
-        poolAvailable: true,
-        maxGroupSize: 3,
-        rating: 4.9,
-        reviews: 278,
-        cuts: 2100,
-        years: 9,
-        distance: 1.8,
-        bio: "Specializing in afro-textured hair and natural styles. From TWAs to locs maintenance, I understand the unique needs of textured hair and use only the best products for your hair health.",
-        services: [
-            { name: "Shape & Style", duration: "45 min", price: 55 },
-            { name: "Locs Maintenance", duration: "60 min", price: 70 },
-            { name: "Twist Out + Cut", duration: "75 min", price: 85 },
-            { name: "Kids Natural Cut", duration: "30 min", price: 40 }
-        ],
-        reviewsList: [
-            { name: "Kwame A.", rating: 5, date: "1 day ago", text: "Victor is the only person I trust with my locs. Incredible knowledge and care." },
-            { name: "Isaiah T.", rating: 5, date: "4 days ago", text: "Finally found a barber who actually understands textured hair. Victor is the best." }
-        ]
-    },
-    {
-        id: 8,
-        name: "Dimitri Volkov",
-        initials: "DV",
-        specialty: "European Cuts & Styling",
-        tier: "black",
-        poolAvailable: false,
-        maxGroupSize: 1,
-        rating: 4.9,
-        reviews: 198,
-        cuts: 1650,
-        years: 15,
-        distance: 3.2,
-        bio: "Master barber trained in Milan and London. Exclusive 1-on-1 VIP experience only. I specialize in textured crops, pompadours, and modern gentleman's styles with a luxury touch.",
-        services: [
-            { name: "Precision Cut", duration: "50 min", price: 90 },
-            { name: "Textured Crop", duration: "45 min", price: 80 },
-            { name: "Gentleman's Package", duration: "90 min", price: 150 },
-            { name: "Hair + Skincare", duration: "120 min", price: 195 }
-        ],
-        reviewsList: [
-            { name: "Thomas B.", rating: 5, date: "3 days ago", text: "Dimitri is a true craftsman. The gentleman's package is an experience you won't forget." },
-            { name: "Robert L.", rating: 5, date: "1 week ago", text: "Flew in from LA just for a cut. That's how good Dimitri is." }
-        ]
-    },
-    {
-        id: 9,
-        name: "Omar Hassan",
-        initials: "OH",
-        specialty: "Fades & Line Art",
-        tier: "pool",
-        poolAvailable: true,
-        maxGroupSize: 5,
-        rating: 4.6,
-        reviews: 142,
-        cuts: 980,
-        years: 4,
-        distance: 0.9,
-        bio: "Creative barber who loves group sessions. Bring the squad through for fresh fades and intricate line art. Group discount means everyone eats. Solo bookings welcome too.",
-        services: [
-            { name: "Mid Fade", duration: "30 min", price: 35 },
-            { name: "Fade + Line Art", duration: "50 min", price: 55 },
-            { name: "Haircut + Design", duration: "45 min", price: 48 },
-            { name: "Beard Lineup", duration: "20 min", price: 22 }
-        ],
-        reviewsList: [
-            { name: "Malik R.", rating: 5, date: "2 days ago", text: "Booked Omar for a Pool session with my roommates. The line art was insane and we all saved money." },
-            { name: "Jamal W.", rating: 4, date: "1 week ago", text: "Solid fades and great conversation. Always enjoy my appointments." }
-        ]
-    },
-    {
-        id: 10,
-        name: "Leo Martinez",
-        initials: "LM",
-        specialty: "All-Around Barber",
-        tier: "pool",
-        poolAvailable: true,
-        maxGroupSize: 5,
-        rating: 4.6,
-        reviews: 108,
-        cuts: 750,
-        years: 3,
-        distance: 0.6,
-        bio: "Versatile barber comfortable with all styles and textures. The go-to guy for group bookings -- bring the whole family or friend group and everyone saves 20%. No frills, just great cuts.",
-        services: [
-            { name: "Standard Cut", duration: "25 min", price: 22 },
-            { name: "Fade", duration: "30 min", price: 25 },
-            { name: "Cut + Wash", duration: "35 min", price: 30 },
-            { name: "Senior/Kids Cut", duration: "20 min", price: 18 }
-        ],
-        reviewsList: [
-            { name: "Paul H.", rating: 5, date: "5 days ago", text: "Leo is super reliable. Booked a Pool session for my family of 4. Great cuts at fair prices." },
-            { name: "Nick G.", rating: 4, date: "2 weeks ago", text: "Good solid barber. No complaints. Always consistent." }
-        ]
-    },
-    {
-        id: 11,
-        name: "Xavier Cole",
-        initials: "XC",
-        specialty: "Modern Styles & Color",
-        tier: "black",
-        poolAvailable: true,
-        maxGroupSize: 3,
-        rating: 4.8,
-        reviews: 201,
-        cuts: 1340,
-        years: 7,
-        distance: 2.4,
-        bio: "Pushing the boundaries of barbering with modern techniques and color work. If you want something unique and trendsetting, you've found your barber. Instagram-worthy cuts guaranteed.",
-        services: [
-            { name: "Modern Cut", duration: "40 min", price: 50 },
-            { name: "Cut + Color", duration: "75 min", price: 95 },
-            { name: "Bleach & Tone", duration: "90 min", price: 110 },
-            { name: "Creative Design", duration: "60 min", price: 75 }
-        ],
-        reviewsList: [
-            { name: "Ethan C.", rating: 5, date: "1 day ago", text: "Xavier turned me into a whole new person. The color work is absolutely fire." },
-            { name: "Jordan P.", rating: 5, date: "3 days ago", text: "This man is an artist. My cut gets compliments everywhere I go." }
-        ]
-    },
-    {
-        id: 12,
-        name: "Rafael Dominguez",
-        initials: "RD",
-        specialty: "Traditional & Razor Work",
-        tier: "pool",
-        poolAvailable: true,
-        maxGroupSize: 4,
-        rating: 4.7,
-        reviews: 167,
-        cuts: 1420,
-        years: 6,
-        distance: 1.1,
-        bio: "Old-school barber with new-school skills. I specialize in traditional razor work, straight-edge shaves, and classic gentleman's cuts. Solo or group -- everyone gets the same quality.",
-        services: [
-            { name: "Classic Cut", duration: "30 min", price: 35 },
-            { name: "Straight Razor Shave", duration: "35 min", price: 42 },
-            { name: "Cut + Razor Shave", duration: "55 min", price: 68 },
-            { name: "Beard Shape", duration: "25 min", price: 30 }
-        ],
-        reviewsList: [
-            { name: "Anthony R.", rating: 5, date: "4 days ago", text: "Rafael's straight razor work is art. Smoothest shave I've ever had." },
-            { name: "Derek M.", rating: 4, date: "1 week ago", text: "Booked a Pool session -- great traditional barbering for the whole crew." }
-        ]
-    }
+    { id:1, name:"Marcus Johnson", initials:"MJ", specialty:"Fades & Tapers", tier:"black", poolAvailable:true, maxGroupSize:4, rating:4.9, reviews:312, cuts:2847, years:8, distance:0.8,
+      bio:"Award-winning barber specializing in precision fades and creative designs. Featured in GQ and Barber Magazine. I bring the full shop experience to your doorstep.",
+      services:[{name:"Skin Fade",duration:"45 min",price:55},{name:"Fade + Beard Sculpt",duration:"60 min",price:75},{name:"Full Grooming Package",duration:"90 min",price:110},{name:"Kids Cut",duration:"30 min",price:35}],
+      reviewsList:[{name:"James R.",rating:5,date:"2 days ago",text:"Marcus is incredible. Best fade I've ever had, and he came right to my place."},{name:"David K.",rating:5,date:"1 week ago",text:"Been going to Marcus for 6 months now. Consistently perfect cuts every time."}]},
+    { id:2, name:"Andre Williams", initials:"AW", specialty:"Classic Cuts & Styling", tier:"black", poolAvailable:true, maxGroupSize:5, rating:4.7, reviews:189, cuts:1520, years:5, distance:1.2,
+      bio:"Classically trained barber who brings old-school technique with modern style. Specializing in clean cuts, razor lineups, and gentlemen's grooming.",
+      services:[{name:"Classic Haircut",duration:"30 min",price:35},{name:"Haircut + Lineup",duration:"40 min",price:45},{name:"Hot Towel Shave",duration:"30 min",price:40},{name:"Cut + Shave Combo",duration:"60 min",price:70}],
+      reviewsList:[{name:"Mike L.",rating:5,date:"3 days ago",text:"Andre gives the cleanest lineups in the city. Always on time and super professional."}]},
+    { id:3, name:"DeShawn Carter", initials:"DC", specialty:"Group Cuts Specialist", tier:"pool", poolAvailable:true, maxGroupSize:5, rating:4.5, reviews:97, cuts:680, years:3, distance:0.5,
+      bio:"Group booking specialist. Bring the boys through and everyone saves. Quality cuts at affordable prices, especially when you roll deep.",
+      services:[{name:"Basic Buzz Cut",duration:"20 min",price:20},{name:"Standard Fade",duration:"30 min",price:25},{name:"Fade + Lineup",duration:"35 min",price:30},{name:"Kids Cut",duration:"20 min",price:15}],
+      reviewsList:[{name:"Alex T.",rating:5,date:"1 day ago",text:"Booked DeShawn for me and 4 friends. Everyone looked fresh and we saved a ton."}]},
+    { id:4, name:"Kai Nakamura", initials:"KN", specialty:"Luxury Grooming & Design", tier:"black", poolAvailable:false, maxGroupSize:1, rating:5.0, reviews:156, cuts:1200, years:12, distance:2.1,
+      bio:"Celebrity barber and master groomer. Trained in Tokyo and LA. Exclusive 1-on-1 VIP experience with premium organic products.",
+      services:[{name:"Signature Cut",duration:"60 min",price:85},{name:"Executive Package",duration:"90 min",price:130},{name:"Hair Design Art",duration:"75 min",price:110},{name:"VIP Full Service",duration:"120 min",price:200}],
+      reviewsList:[{name:"Ryan O.",rating:5,date:"4 days ago",text:"Worth every penny. Kai is an artist. The VIP package is next level."},{name:"Steven M.",rating:5,date:"1 week ago",text:"Best barber experience I've ever had. Period."}]},
+    { id:5, name:"Tony Reyes", initials:"TR", specialty:"Fades & Beard Work", tier:"black", poolAvailable:true, maxGroupSize:4, rating:4.8, reviews:234, cuts:1890, years:6, distance:1.5,
+      bio:"Specializing in all types of fades and expert beard work. Book solo for VIP treatment, or bring your crew for group rates.",
+      services:[{name:"Drop Fade",duration:"35 min",price:38},{name:"Beard Trim & Shape",duration:"25 min",price:28},{name:"Fade + Beard Combo",duration:"50 min",price:58},{name:"Design Cut",duration:"45 min",price:50}],
+      reviewsList:[{name:"Carlos M.",rating:5,date:"2 days ago",text:"Tony is the man! Best beard work I've ever gotten."}]},
+    { id:6, name:"Jaylen Brooks", initials:"JB", specialty:"Group Cuts & Touch-Ups", tier:"pool", poolAvailable:true, maxGroupSize:5, rating:4.4, reviews:63, cuts:410, years:2, distance:0.3,
+      bio:"The group booking king. Grab 3-5 of your boys, book a Pool session, and everybody saves. Mobile and always ready.",
+      services:[{name:"Quick Buzz",duration:"15 min",price:15},{name:"Shape Up",duration:"20 min",price:20},{name:"Basic Fade",duration:"25 min",price:22},{name:"Lineup Touch-Up",duration:"15 min",price:12}],
+      reviewsList:[{name:"Kevin D.",rating:4,date:"3 days ago",text:"Booked Jaylen for a group of 5 before a wedding. Fast, affordable, everyone looked great."}]},
+    { id:7, name:"Victor Osei", initials:"VO", specialty:"Afro Textures & Natural Hair", tier:"black", poolAvailable:true, maxGroupSize:3, rating:4.9, reviews:278, cuts:2100, years:9, distance:1.8,
+      bio:"Specializing in afro-textured hair and natural styles. From TWAs to locs maintenance, I understand the unique needs of textured hair.",
+      services:[{name:"Shape & Style",duration:"45 min",price:55},{name:"Locs Maintenance",duration:"60 min",price:70},{name:"Twist Out + Cut",duration:"75 min",price:85},{name:"Kids Natural Cut",duration:"30 min",price:40}],
+      reviewsList:[{name:"Kwame A.",rating:5,date:"1 day ago",text:"Victor is the only person I trust with my locs. Incredible knowledge and care."}]},
+    { id:8, name:"Dimitri Volkov", initials:"DV", specialty:"European Cuts & Styling", tier:"black", poolAvailable:false, maxGroupSize:1, rating:4.9, reviews:198, cuts:1650, years:15, distance:3.2,
+      bio:"Master barber trained in Milan and London. Exclusive 1-on-1 VIP experience. Textured crops, pompadours, and modern gentleman's styles.",
+      services:[{name:"Precision Cut",duration:"50 min",price:90},{name:"Textured Crop",duration:"45 min",price:80},{name:"Gentleman's Package",duration:"90 min",price:150},{name:"Hair + Skincare",duration:"120 min",price:195}],
+      reviewsList:[{name:"Thomas B.",rating:5,date:"3 days ago",text:"Dimitri is a true craftsman. The gentleman's package is an experience you won't forget."}]},
+    { id:9, name:"Omar Hassan", initials:"OH", specialty:"Fades & Line Art", tier:"pool", poolAvailable:true, maxGroupSize:5, rating:4.6, reviews:142, cuts:980, years:4, distance:0.9,
+      bio:"Creative barber who loves group sessions. Bring the squad for fresh fades and line art. Group discount means everyone eats.",
+      services:[{name:"Mid Fade",duration:"30 min",price:35},{name:"Fade + Line Art",duration:"50 min",price:55},{name:"Haircut + Design",duration:"45 min",price:48},{name:"Beard Lineup",duration:"20 min",price:22}],
+      reviewsList:[{name:"Malik R.",rating:5,date:"2 days ago",text:"Booked Omar for a Pool session with my roommates. Line art was insane and we all saved."}]},
+    { id:10, name:"Leo Martinez", initials:"LM", specialty:"All-Around Barber", tier:"pool", poolAvailable:true, maxGroupSize:5, rating:4.6, reviews:108, cuts:750, years:3, distance:0.6,
+      bio:"The go-to guy for group bookings. Bring the whole family or friend group and everyone saves 20%. No frills, just great cuts.",
+      services:[{name:"Standard Cut",duration:"25 min",price:22},{name:"Fade",duration:"30 min",price:25},{name:"Cut + Wash",duration:"35 min",price:30},{name:"Senior/Kids Cut",duration:"20 min",price:18}],
+      reviewsList:[{name:"Paul H.",rating:5,date:"5 days ago",text:"Leo is super reliable. Booked a Pool session for my family of 4. Great cuts."}]},
+    { id:11, name:"Xavier Cole", initials:"XC", specialty:"Modern Styles & Color", tier:"black", poolAvailable:true, maxGroupSize:3, rating:4.8, reviews:201, cuts:1340, years:7, distance:2.4,
+      bio:"Pushing the boundaries of barbering with modern techniques and color work. Instagram-worthy cuts guaranteed.",
+      services:[{name:"Modern Cut",duration:"40 min",price:50},{name:"Cut + Color",duration:"75 min",price:95},{name:"Bleach & Tone",duration:"90 min",price:110},{name:"Creative Design",duration:"60 min",price:75}],
+      reviewsList:[{name:"Ethan C.",rating:5,date:"1 day ago",text:"Xavier turned me into a whole new person. The color work is absolutely fire."}]},
+    { id:12, name:"Rafael Dominguez", initials:"RD", specialty:"Traditional & Razor Work", tier:"pool", poolAvailable:true, maxGroupSize:4, rating:4.7, reviews:167, cuts:1420, years:6, distance:1.1,
+      bio:"Old-school barber with new-school skills. Traditional razor work, straight-edge shaves, classic gentleman's cuts. Solo or group.",
+      services:[{name:"Classic Cut",duration:"30 min",price:35},{name:"Straight Razor Shave",duration:"35 min",price:42},{name:"Cut + Razor Shave",duration:"55 min",price:68},{name:"Beard Shape",duration:"25 min",price:30}],
+      reviewsList:[{name:"Anthony R.",rating:5,date:"4 days ago",text:"Rafael's straight razor work is art. Smoothest shave I've ever had."}]}
 ];
 
 const myBookings = [
-    { id: 1, barberId: 1, barberName: "Marcus Johnson", barberInitials: "MJ", service: "Skin Fade", date: "May 28, 2026", time: "2:00 PM", status: "confirmed", price: 55, mode: "black", groupSize: 1, address: "123 Main St, SF" },
-    { id: 2, barberId: 6, barberName: "Jaylen Brooks", barberInitials: "JB", service: "Basic Fade", date: "Jun 2, 2026", time: "10:30 AM", status: "pending", price: 53, mode: "pool", groupSize: 3, address: "456 Oak Ave, SF" },
-    { id: 3, barberId: 2, barberName: "Andre Williams", barberInitials: "AW", service: "Classic Haircut", date: "May 20, 2026", time: "3:00 PM", status: "completed", price: 35, mode: "black", groupSize: 1, address: "789 Pine St, SF" },
-    { id: 4, barberId: 4, barberName: "Kai Nakamura", barberInitials: "KN", service: "Signature Cut", date: "May 15, 2026", time: "11:00 AM", status: "completed", price: 85, mode: "black", groupSize: 1, address: "321 Elm St, SF" }
+    {id:1,barberId:1,barberName:"Marcus Johnson",barberInitials:"MJ",service:"Skin Fade",date:"May 28, 2026",time:"2:00 PM",status:"confirmed",price:55,mode:"black",groupSize:1},
+    {id:2,barberId:6,barberName:"Jaylen Brooks",barberInitials:"JB",service:"Basic Fade",date:"Jun 2, 2026",time:"10:30 AM",status:"pending",price:53,mode:"pool",groupSize:3},
+    {id:3,barberId:2,barberName:"Andre Williams",barberInitials:"AW",service:"Classic Haircut",date:"May 20, 2026",time:"3:00 PM",status:"completed",price:35,mode:"black",groupSize:1},
+    {id:4,barberId:4,barberName:"Kai Nakamura",barberInitials:"KN",service:"Signature Cut",date:"May 15, 2026",time:"11:00 AM",status:"completed",price:85,mode:"black",groupSize:1}
 ];
-
-const dashboardSchedule = [
-    { time: "9:00", period: "AM", client: "James Rodriguez", service: "Skin Fade", status: "completed" },
-    { time: "10:00", period: "AM", client: "David Kim", service: "Fade + Beard Sculpt", status: "completed" },
-    { time: "11:30", period: "AM", client: "Tyler Washington", service: "Full Grooming", status: "completed" },
-    { time: "1:00", period: "PM", client: "Chris Parker", service: "Kids Cut", status: "completed" },
-    { time: "2:30", period: "PM", client: "Brandon Lee", service: "Skin Fade", status: "confirmed" },
-    { time: "4:00", period: "PM", client: "Marcus Bell", service: "Fade + Beard Sculpt", status: "confirmed" }
+const dashSchedule = [
+    {time:"9:00",period:"AM",client:"James Rodriguez",service:"Skin Fade",status:"completed"},
+    {time:"10:00",period:"AM",client:"David Kim",service:"Fade + Beard Sculpt",status:"completed"},
+    {time:"11:30",period:"AM",client:"Tyler Washington",service:"Full Grooming",status:"completed"},
+    {time:"1:00",period:"PM",client:"Chris Parker",service:"Kids Cut",status:"completed"},
+    {time:"2:30",period:"PM",client:"Brandon Lee",service:"Skin Fade",status:"confirmed"},
+    {time:"4:00",period:"PM",client:"Marcus Bell",service:"Fade + Beard Sculpt",status:"confirmed"}
 ];
+const weekEarnings = [{day:"Mon",amount:245},{day:"Tue",amount:310},{day:"Wed",amount:180},{day:"Thu",amount:285},{day:"Fri",amount:420},{day:"Sat",amount:510},{day:"Sun",amount:150}];
 
-const weekEarnings = [
-    { day: "Mon", amount: 245 },
-    { day: "Tue", amount: 310 },
-    { day: "Wed", amount: 180 },
-    { day: "Thu", amount: 285 },
-    { day: "Fri", amount: 420 },
-    { day: "Sat", amount: 510 },
-    { day: "Sun", amount: 150 }
-];
+let currentView='home', viewHistory=['home'], currentFilter='all', isBarberMode=false;
+let selectedBarber=null, bookingStep=0, bookingMode='black', groupSize=1;
+let bookingData={service:null,date:null,time:null,address:'',notes:''};
 
-// ========== STATE ==========
-let currentView = 'home';
-let viewHistory = ['home'];
-let currentFilter = 'all';
-let isBarberMode = false;
-let selectedBarber = null;
-let bookingStep = 0;
-let bookingMode = 'black';
-let groupSize = 1;
-let bookingData = { service: null, date: null, time: null, address: '', notes: '' };
-
-function selectBookingMode(mode) {
-    bookingMode = mode;
-    if (mode === 'pool') groupSize = 3;
-    else groupSize = 1;
-    currentFilter = mode;
-    navigateTo('explore');
-    document.querySelectorAll('#filter-bar .chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.filter === mode);
-    });
-    renderExploreBarbers();
+function navigateTo(view,addHistory=true){
+    if(view==='profile-settings'){showToast('Profile coming soon');return;}
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    if(isBarberMode&&view==='home'){document.getElementById('view-dashboard').classList.add('active');currentView='dashboard';}
+    else{const el=document.getElementById('view-'+view);if(el){el.classList.add('active');currentView=view;}}
+    if(addHistory&&viewHistory[viewHistory.length-1]!==view)viewHistory.push(view);
+    updateNav();window.scrollTo(0,0);
 }
-
-function getPrice(price) {
-    if (bookingMode === 'pool' && groupSize >= 3) {
-        return Math.round(price * (1 - POOL_DISCOUNT));
-    }
-    return price;
+function goBack(){viewHistory.pop();navigateTo(viewHistory[viewHistory.length-1]||'home',false);}
+function updateNav(){
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.toggle('active',i.dataset.view===currentView||(currentView==='dashboard'&&i.dataset.view==='home')));
+    document.getElementById('bottom-nav').style.display=(currentView==='profile'||currentView==='booking')?'none':'flex';
 }
+function toggleMode(){isBarberMode=!isBarberMode;document.getElementById('mode-label').textContent=isBarberMode?'Barber':'Client';if(isBarberMode){navigateTo('dashboard');renderDashboard();}else navigateTo('home');}
 
-function getGroupTotal(price) {
-    return getPrice(price) * groupSize;
-}
+function selectBookingMode(mode){bookingMode=mode;groupSize=mode==='pool'?3:1;currentFilter=mode;navigateTo('explore');document.querySelectorAll('#filter-bar .chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===mode));renderExploreBarbers();}
+function getPrice(p){return bookingMode==='pool'&&groupSize>=3?Math.round(p*(1-POOL_DISCOUNT)):p;}
+function getGroupTotal(p){return getPrice(p)*groupSize;}
 
-// ========== NAVIGATION ==========
-function navigateTo(view, addToHistory = true) {
-    if (view === 'profile-settings') {
-        showToast('Profile settings coming soon!');
-        return;
-    }
-
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-
-    if (isBarberMode && view === 'home') {
-        document.getElementById('view-dashboard').classList.add('active');
-        currentView = 'dashboard';
-    } else {
-        const el = document.getElementById('view-' + view);
-        if (el) {
-            el.classList.add('active');
-            currentView = view;
-        }
-    }
-
-    if (addToHistory && viewHistory[viewHistory.length - 1] !== view) {
-        viewHistory.push(view);
-    }
-
-    updateNav();
-    window.scrollTo(0, 0);
-}
-
-function goBack() {
-    viewHistory.pop();
-    const prev = viewHistory[viewHistory.length - 1] || 'home';
-    navigateTo(prev, false);
-}
-
-function updateNav() {
-    document.querySelectorAll('.nav-item').forEach(item => {
-        item.classList.toggle('active', item.dataset.view === currentView ||
-            (currentView === 'dashboard' && item.dataset.view === 'home'));
-    });
-
-    const nav = document.getElementById('bottom-nav');
-    const bookBar = document.getElementById('book-bar');
-    if (currentView === 'profile' || currentView === 'booking') {
-        nav.style.display = 'none';
-    } else {
-        nav.style.display = 'flex';
-    }
-}
-
-// ========== MODE TOGGLE ==========
-function toggleMode() {
-    isBarberMode = !isBarberMode;
-    document.getElementById('mode-label').textContent = isBarberMode ? 'Barber' : 'Client';
-
-    if (isBarberMode) {
-        navigateTo('dashboard');
-        renderDashboard();
-    } else {
-        navigateTo('home');
-    }
-}
-
-// ========== RENDERING ==========
-function renderStars(rating) {
-    const full = Math.floor(rating);
-    const half = rating % 1 >= 0.5;
-    let html = '';
-    for (let i = 0; i < full; i++) html += '&#9733;';
-    if (half) html += '&#9733;';
-    for (let i = full + (half ? 1 : 0); i < 5; i++) html += '&#9734;';
-    return html;
-}
-
-function renderBarberCard(barber) {
-    const basePrice = barber.services[0].price;
-    const showPool = bookingMode === 'pool' && barber.poolAvailable;
-    const displayPrice = showPool ? getPrice(basePrice) : basePrice;
-    const tierLabel = barber.tier === 'black' ? '&#128081; Black' : '&#128101; Pool';
-    const poolTag = barber.poolAvailable ? `<span style="font-size:10px;color:var(--accent);margin-left:4px;">&#128101; Groups OK</span>` : '';
-
-    return `
-        <div class="card card-clickable" onclick="openBarberProfile(${barber.id})">
-            <div class="barber-card">
-                <div class="avatar">${barber.initials}</div>
-                <div class="barber-info">
-                    <div class="barber-name">
-                        ${barber.name}
-                        <span class="badge badge-${barber.tier}">${tierLabel}</span>
-                    </div>
-                    <div class="barber-specialty">${barber.specialty}${poolTag}</div>
-                    <div class="barber-meta">
-                        <span class="rating">&#9733; ${barber.rating}</span>
-                        <span>${barber.reviews} reviews</span>
-                        <span>${barber.distance} mi</span>
-                    </div>
-                </div>
-                <div class="barber-price" style="${showPool ? 'display:flex;flex-direction:column;align-items:flex-end;' : ''}">
-                    ${showPool ? `<span style="font-size:11px;text-decoration:line-through;color:var(--text-4);">$${basePrice}</span>` : ''}
-                    <span>$${displayPrice}+</span>
-                    ${showPool ? `<span style="font-size:10px;color:var(--accent);">/person</span>` : ''}
-                </div>
-            </div>
+function renderBarberCard(b){
+    const base=b.services[0].price, isPool=bookingMode==='pool'&&b.poolAvailable, dp=isPool?getPrice(base):base;
+    const poolTag=b.poolAvailable?'<span style="font-size:11px;color:var(--green);font-weight:600;"> · Groups</span>':'';
+    return `<div class="barber-card" onclick="openBarberProfile(${b.id})">
+        <div class="avatar">${b.initials}</div>
+        <div class="barber-info">
+            <div class="barber-name">${b.name}</div>
+            <div class="barber-specialty">${b.specialty}${poolTag}</div>
+            <div class="barber-meta"><span class="rating">★ ${b.rating}</span><span>${b.reviews} reviews</span><span>${b.distance} mi</span></div>
         </div>
-    `;
+        <div class="barber-price">${isPool?`<span style="font-size:12px;text-decoration:line-through;color:var(--gray-300);">$${base}</span><br>`:''}<span>$${dp}${isPool?'<span class="pool-price">/ea</span>':''}</span></div>
+    </div>`;
 }
-
-function renderHomeBarbers() {
-    const top = [...barbers].sort((a, b) => b.rating - a.rating).slice(0, 5);
-    document.getElementById('home-barber-list').innerHTML = top.map(renderBarberCard).join('');
+function renderHomeBarbers(){document.getElementById('home-barber-list').innerHTML=[...barbers].sort((a,b)=>b.rating-a.rating).slice(0,5).map(renderBarberCard).join('');}
+function renderExploreBarbers(){
+    let f=[...barbers];const s=document.getElementById('explore-search')?.value.toLowerCase()||'',sort=document.getElementById('sort-select')?.value||'rating';
+    if(currentFilter==='pool')f=f.filter(b=>b.poolAvailable);else if(currentFilter==='black')f=f.filter(b=>b.tier==='black');
+    if(s)f=f.filter(b=>b.name.toLowerCase().includes(s)||b.specialty.toLowerCase().includes(s));
+    switch(sort){case'price-low':f.sort((a,b)=>a.services[0].price-b.services[0].price);break;case'price-high':f.sort((a,b)=>b.services[0].price-a.services[0].price);break;case'distance':f.sort((a,b)=>a.distance-b.distance);break;default:f.sort((a,b)=>b.rating-a.rating);}
+    document.getElementById('result-count').textContent=`${f.length} barber${f.length!==1?'s':''}`;
+    document.getElementById('explore-barber-list').innerHTML=f.length?f.map(renderBarberCard).join(''):'<div class="empty-state"><h3>No barbers found</h3><p>Try adjusting your filters</p></div>';
 }
+function filterBarbers(){renderExploreBarbers();}
+function setFilter(f,el){currentFilter=f;if(f==='pool'){bookingMode='pool';groupSize=3;}else if(f==='black'){bookingMode='black';groupSize=1;}else{bookingMode='black';groupSize=1;}document.querySelectorAll('#filter-bar .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderExploreBarbers();}
 
-function renderExploreBarbers() {
-    let filtered = [...barbers];
-    const search = document.getElementById('explore-search')?.value.toLowerCase() || '';
-    const sort = document.getElementById('sort-select')?.value || 'rating';
-
-    if (currentFilter === 'pool') {
-        filtered = filtered.filter(b => b.poolAvailable);
-    } else if (currentFilter === 'black') {
-        filtered = filtered.filter(b => b.tier === 'black');
-    }
-
-    if (search) {
-        filtered = filtered.filter(b =>
-            b.name.toLowerCase().includes(search) ||
-            b.specialty.toLowerCase().includes(search) ||
-            b.tier.toLowerCase().includes(search)
-        );
-    }
-
-    switch (sort) {
-        case 'price-low': filtered.sort((a, b) => a.services[0].price - b.services[0].price); break;
-        case 'price-high': filtered.sort((a, b) => b.services[0].price - a.services[0].price); break;
-        case 'distance': filtered.sort((a, b) => a.distance - b.distance); break;
-        default: filtered.sort((a, b) => b.rating - a.rating);
-    }
-
-    document.getElementById('result-count').textContent = `${filtered.length} barber${filtered.length !== 1 ? 's' : ''} found`;
-    document.getElementById('explore-barber-list').innerHTML = filtered.length
-        ? filtered.map(renderBarberCard).join('')
-        : '<div class="empty-state"><h3>No barbers found</h3><p>Try adjusting your filters or search terms</p></div>';
-}
-
-function filterBarbers() {
-    renderExploreBarbers();
-}
-
-function setFilter(filter, el) {
-    currentFilter = filter;
-    document.querySelectorAll('#filter-bar .chip').forEach(c => c.classList.remove('active'));
-    el.classList.add('active');
-    renderExploreBarbers();
-}
-
-function filterByTier(tier) {
-    currentFilter = tier;
-    bookingMode = tier;
-    if (tier === 'pool') groupSize = 3;
-    else groupSize = 1;
-    navigateTo('explore');
-    document.querySelectorAll('#filter-bar .chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.filter === tier);
-    });
-    renderExploreBarbers();
-}
-
-// ========== BARBER PROFILE ==========
-function openBarberProfile(id) {
-    selectedBarber = barbers.find(b => b.id === id);
-    if (!selectedBarber) return;
-
-    document.getElementById('profile-avatar').textContent = selectedBarber.initials;
-    document.getElementById('profile-name').textContent = selectedBarber.name;
-    document.getElementById('profile-specialty').textContent = selectedBarber.specialty;
-
-    const badge = document.getElementById('profile-badge');
-    badge.textContent = selectedBarber.tier;
-    badge.className = `badge badge-${selectedBarber.tier}`;
-
-    document.getElementById('profile-rating').textContent = selectedBarber.rating;
-    document.getElementById('profile-cuts').textContent = selectedBarber.cuts.toLocaleString();
-    document.getElementById('profile-years').textContent = selectedBarber.years;
-    document.getElementById('profile-bio').textContent = selectedBarber.bio;
-    document.getElementById('book-price-value').textContent = '$' + selectedBarber.services[0].price;
-
-    const poolInfo = selectedBarber.poolAvailable
-        ? `<div style="margin:0 20px 20px;padding:14px 16px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
-            <span style="font-size:20px;">&#128101;</span>
-            <div style="flex:1;">
-                <div style="font-size:13px;font-weight:600;color:var(--accent);">Pool Available</div>
-                <div style="font-size:12px;color:var(--text-3);">Book for ${selectedBarber.maxGroupSize >= 3 ? '3-' + selectedBarber.maxGroupSize : 'up to ' + selectedBarber.maxGroupSize} people &amp; save 20% each</div>
-            </div>
-            <button class="btn btn-sm" style="background:var(--accent);color:var(--bg);font-size:12px;padding:8px 14px;" onclick="bookingMode='pool';groupSize=3;startBooking();">Book Group</button>
-        </div>`
-        : `<div style="margin:0 20px 20px;padding:14px 16px;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.15);border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
-            <span style="font-size:20px;">&#128081;</span>
-            <div>
-                <div style="font-size:13px;font-weight:600;color:var(--gold);">Black Only</div>
-                <div style="font-size:12px;color:var(--text-3);">Exclusive 1-on-1 VIP experience</div>
-            </div>
-        </div>`;
-    document.querySelector('.service-list').insertAdjacentHTML('beforebegin', '');
-    const poolContainer = document.getElementById('profile-pool-info');
-    if (poolContainer) poolContainer.innerHTML = poolInfo;
-
-    document.getElementById('profile-services').innerHTML = selectedBarber.services.map((s, i) => `
-        <div class="service-item" onclick="selectServiceFromProfile(${i})">
-            <div>
-                <div class="service-name">${s.name}</div>
-                <div class="service-duration">${s.duration}</div>
-            </div>
-            <div class="service-price">$${s.price}</div>
-        </div>
-    `).join('');
-
-    document.getElementById('profile-reviews').innerHTML = selectedBarber.reviewsList.map(r => `
-        <div class="review-card">
-            <div class="review-header">
-                <div class="avatar avatar-sm">${r.name.charAt(0)}</div>
-                <div class="review-name">${r.name}</div>
-                <div class="stars">${renderStars(r.rating)}</div>
-                <div class="review-date">${r.date}</div>
-            </div>
-            <div class="review-text">${r.text}</div>
-        </div>
-    `).join('');
-
+function openBarberProfile(id){
+    selectedBarber=barbers.find(b=>b.id===id);if(!selectedBarber)return;
+    document.getElementById('profile-avatar').textContent=selectedBarber.initials;
+    document.getElementById('profile-name').textContent=selectedBarber.name;
+    document.getElementById('profile-specialty').textContent=selectedBarber.specialty;
+    document.getElementById('profile-rating').textContent=selectedBarber.rating;
+    document.getElementById('profile-cuts').textContent=selectedBarber.cuts.toLocaleString();
+    document.getElementById('profile-years').textContent=selectedBarber.years;
+    document.getElementById('profile-bio').textContent=selectedBarber.bio;
+    document.getElementById('book-price-value').textContent='$'+selectedBarber.services[0].price;
+    document.getElementById('profile-pool-info').innerHTML=selectedBarber.poolAvailable
+        ?`<div class="pool-badge available"><span style="font-size:18px;">&#128101;</span><div style="flex:1"><strong>Pool available</strong><br><span style="font-size:12px;">Book for ${selectedBarber.maxGroupSize>=3?'3-'+selectedBarber.maxGroupSize:'up to '+selectedBarber.maxGroupSize} people & save 20%</span></div><button class="btn btn-sm btn-green" onclick="bookingMode='pool';groupSize=3;startBooking();">Book group</button></div>`
+        :`<div class="pool-badge exclusive"><span style="font-size:18px;">&#128081;</span><div><strong>Black only</strong><br><span style="font-size:12px;">Exclusive 1-on-1 VIP</span></div></div>`;
+    document.getElementById('profile-services').innerHTML=selectedBarber.services.map((s,i)=>`<div class="service-item" onclick="selectServiceFromProfile(${i})"><div><div class="svc-name">${s.name}</div><div class="svc-dur">${s.duration}</div></div><div class="svc-price">$${s.price}</div></div>`).join('');
+    document.getElementById('profile-reviews').innerHTML=selectedBarber.reviewsList.map(r=>`<div class="review-card"><div class="review-header"><div class="avatar avatar-sm">${r.name.charAt(0)}</div><div class="review-name">${r.name}</div><div class="review-stars">${'★'.repeat(r.rating)}</div><div class="review-date">${r.date}</div></div><div class="review-text">${r.text}</div></div>`).join('');
     navigateTo('profile');
 }
+function selectServiceFromProfile(i){bookingData.service=selectedBarber.services[i];startBooking();}
 
-function selectServiceFromProfile(index) {
-    bookingData.service = selectedBarber.services[index];
-    startBooking();
-}
+function startBooking(){if(!selectedBarber)return;bookingStep=bookingData.service?1:0;navigateTo('booking');renderBookingStep();}
+function setGroupSize(n){groupSize=n;renderBookingStep();}
+function selectBookingService(i){bookingData.service=selectedBarber.services[i];renderBookingStep();}
+function selectDate(i){bookingData.date=generateDates()[i];renderBookingStep();}
+function selectTime(t){bookingData.time=t;renderBookingStep();}
 
-// ========== BOOKING FLOW ==========
-function startBooking() {
-    if (!selectedBarber) return;
-    bookingStep = bookingData.service ? 1 : 0;
-    navigateTo('booking');
-    renderBookingStep();
-}
+function renderBookingStep(){
+    const isPool=bookingMode==='pool'&&selectedBarber.poolAvailable,total=isPool?5:4;
+    document.getElementById('booking-steps').innerHTML=Array.from({length:total},(_,i)=>`<div class="booking-step${i<bookingStep?' completed':''}${i===bookingStep?' current':''}"></div>`).join('');
+    const titles=isPool?['Select a service','Group size','Choose a date','Pick a time','Confirm booking']:['Select a service','Choose a date','Pick a time','Confirm booking'];
+    document.getElementById('booking-title').textContent=titles[bookingStep];
+    document.getElementById('booking-back-btn').style.display=bookingStep===0?'none':'';
+    document.getElementById('booking-next-btn').textContent=bookingStep===total-1?'Confirm booking':'Continue';
+    const c=document.getElementById('booking-content'),ds=isPool?2:1,ts=isPool?3:2,cs=isPool?4:3;
 
-function setGroupSize(size) {
-    groupSize = size;
-    renderBookingStep();
-}
-
-function renderBookingStep() {
-    const isPool = bookingMode === 'pool' && selectedBarber.poolAvailable;
-    const totalSteps = isPool ? 5 : 4;
-    const stepsContainer = document.getElementById('booking-steps');
-    stepsContainer.innerHTML = Array.from({length: totalSteps}, (_, i) => {
-        let cls = 'booking-step';
-        if (i < bookingStep) cls += ' completed';
-        if (i === bookingStep) cls += ' current';
-        return `<div class="${cls}"></div>`;
-    }).join('');
-
-    const titles = isPool
-        ? ['Select a Service', 'Group Size', 'Choose a Date', 'Pick a Time', 'Confirm Booking']
-        : ['Select a Service', 'Choose a Date', 'Pick a Time', 'Confirm Booking'];
-    document.getElementById('booking-title').textContent = titles[bookingStep];
-    document.getElementById('booking-back-btn').style.display = bookingStep === 0 ? 'none' : '';
-    document.getElementById('booking-next-btn').textContent = bookingStep === totalSteps - 1 ? 'Confirm Booking' : 'Continue';
-
-    const content = document.getElementById('booking-content');
-
-    const dateStep = isPool ? 2 : 1;
-    const timeStep = isPool ? 3 : 2;
-    const confirmStep = isPool ? 4 : 3;
-
-    if (bookingStep === 0) {
-        content.innerHTML = `
-            ${isPool ? '<div style="padding:0 20px 16px;"><div style="background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--accent);display:flex;align-items:center;gap:8px;">&#128101; Pool Mode &mdash; 20% off per person for groups of 3-5</div></div>' : ''}
-            ${!isPool && selectedBarber.poolAvailable ? '<div style="padding:0 20px 16px;"><div style="background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:8px;">&#128081; Black Mode &mdash; Solo VIP experience</div></div>' : ''}
-            <div class="service-list">${selectedBarber.services.map((s, i) => `
-                <div class="service-item ${bookingData.service && bookingData.service.name === s.name ? 'selected' : ''}"
-                     onclick="selectBookingService(${i})">
-                    <div>
-                        <div class="service-name">${s.name}</div>
-                        <div class="service-duration">${s.duration}</div>
-                    </div>
-                    <div class="service-price">$${s.price}</div>
-                </div>
-            `).join('')}</div>`;
-    } else if (isPool && bookingStep === 1) {
-        const maxG = selectedBarber.maxGroupSize || 5;
-        content.innerHTML = `
-            <div style="padding:0 20px;">
-                <p style="color:var(--text-2);font-size:14px;margin-bottom:20px;">How many people in your group? Everyone gets the same service at 20% off.</p>
-                <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">
-                    ${[3,4,5].filter(n => n <= maxG).map(n => `
-                        <div onclick="setGroupSize(${n})" style="width:80px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${groupSize === n ? 'var(--primary)' : 'var(--bg-card)'};border:2px solid ${groupSize === n ? 'var(--primary)' : 'var(--border)'};border-radius:var(--radius);cursor:pointer;transition:all 0.2s;">
-                            <span style="font-size:28px;font-weight:800;">${n}</span>
-                            <span style="font-size:11px;color:${groupSize === n ? 'rgba(255,255,255,0.8)' : 'var(--text-3)'};">people</span>
-                        </div>
-                    `).join('')}
-                </div>
-                ${bookingData.service ? `
-                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;">
-                    <div style="font-size:13px;color:var(--text-3);margin-bottom:4px;">Price per person</div>
-                    <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
-                        <span style="font-size:16px;text-decoration:line-through;color:var(--text-4);">$${bookingData.service.price}</span>
-                        <span style="font-size:28px;font-weight:800;color:var(--accent);">$${getPrice(bookingData.service.price)}</span>
-                    </div>
-                    <div style="font-size:13px;color:var(--text-3);margin-top:8px;">Group total: <strong style="color:var(--text);">$${getGroupTotal(bookingData.service.price)}</strong> for ${groupSize} people</div>
-                    <div style="font-size:12px;color:var(--accent);margin-top:4px;">You save $${(bookingData.service.price * groupSize) - getGroupTotal(bookingData.service.price)} total!</div>
-                </div>
-                ` : ''}
-            </div>`;
-    } else if (bookingStep === dateStep) {
-        const dates = generateDates();
-        content.innerHTML = `
-            <div class="date-scroll">${dates.map((d, i) => `
-                <div class="date-item ${bookingData.date && bookingData.date.full === d.full ? 'selected' : ''}"
-                     onclick="selectDate(${i})">
-                    <div class="day-name">${d.dayName}</div>
-                    <div class="day-num">${d.dayNum}</div>
-                </div>
-            `).join('')}</div>
-        `;
-    } else if (bookingStep === timeStep) {
-        const times = generateTimes();
-        content.innerHTML = `
-            <div class="time-grid">${times.map(t => `
-                <div class="time-slot ${t.available ? '' : 'unavailable'} ${bookingData.time === t.label ? 'selected' : ''}"
-                     onclick="${t.available ? `selectTime('${t.label}')` : ''}">
-                    ${t.label}
-                </div>
-            `).join('')}</div>
-        `;
-    } else if (bookingStep === confirmStep) {
-        const isPoolBooking = isPool && groupSize >= 3;
-        const perPersonPrice = isPoolBooking ? getPrice(bookingData.service.price) : bookingData.service.price;
-        const totalPrice = isPoolBooking ? getGroupTotal(bookingData.service.price) : bookingData.service.price;
-        const savings = isPoolBooking ? (bookingData.service.price * groupSize) - totalPrice : 0;
-
-        content.innerHTML = `
-            <div style="padding:0 20px 12px;">
-                <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-full);font-size:13px;font-weight:600;${isPoolBooking ? 'background:rgba(0,212,170,0.15);color:var(--accent);' : 'background:rgba(255,215,0,0.15);color:var(--gold);'}">
-                    ${isPoolBooking ? '&#128101; FadeCraft Pool' : '&#128081; FadeCraft Black'}
-                </div>
-            </div>
-            <div class="booking-summary">
-                <div class="summary-row">
-                    <span class="label">Barber</span>
-                    <span>${selectedBarber.name}</span>
-                </div>
-                <div class="summary-row">
-                    <span class="label">Service</span>
-                    <span>${bookingData.service.name}</span>
-                </div>
-                ${isPoolBooking ? `<div class="summary-row">
-                    <span class="label">Group Size</span>
-                    <span>${groupSize} people</span>
-                </div>
-                <div class="summary-row">
-                    <span class="label">Per Person</span>
-                    <span style="color:var(--accent);">$${perPersonPrice} <span style="text-decoration:line-through;color:var(--text-4);font-size:12px;">$${bookingData.service.price}</span></span>
-                </div>` : ''}
-                <div class="summary-row">
-                    <span class="label">Date</span>
-                    <span>${bookingData.date.full}</span>
-                </div>
-                <div class="summary-row">
-                    <span class="label">Time</span>
-                    <span>${bookingData.time}</span>
-                </div>
-                ${isPoolBooking && savings > 0 ? `<div class="summary-row">
-                    <span class="label">You Save</span>
-                    <span style="color:var(--accent);font-weight:600;">-$${savings}</span>
-                </div>` : ''}
-                <div class="summary-row total">
-                    <span>Total</span>
-                    <span>$${totalPrice}</span>
-                </div>
-            </div>
-            <div class="booking-address">
-                <div class="input-group">
-                    <label>Your Address</label>
-                    <input type="text" placeholder="Enter your address" value="${bookingData.address}"
-                           oninput="bookingData.address = this.value">
-                </div>
-                <div class="input-group">
-                    <label>Notes for your barber (optional)</label>
-                    <textarea style="width:100%;padding:14px 16px;background:var(--bg-input);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:15px;outline:none;resize:vertical;min-height:80px;font-family:inherit;"
-                              placeholder="Any special requests or instructions..."
-                              oninput="bookingData.notes = this.value">${bookingData.notes}</textarea>
-                </div>
-            </div>
-        `;
+    if(bookingStep===0){
+        c.innerHTML=`${isPool?'<div style="margin:0 16px 16px;padding:14px;background:var(--green-light);border-radius:var(--radius);font-size:13px;color:var(--green);font-weight:600;">&#128101; Pool — 20% off per person for groups of 3-5</div>':''}
+        ${selectedBarber.services.map((s,i)=>`<div class="service-item${bookingData.service&&bookingData.service.name===s.name?' selected':''}" onclick="selectBookingService(${i})"><div><div class="svc-name">${s.name}</div><div class="svc-dur">${s.duration}</div></div><div class="svc-price">$${s.price}</div></div>`).join('')}`;
+    }else if(isPool&&bookingStep===1){
+        const mx=selectedBarber.maxGroupSize||5;
+        c.innerHTML=`<div style="padding:0 16px;"><p style="color:var(--gray-500);font-size:14px;margin-bottom:20px;">How many people? Everyone gets 20% off.</p></div>
+        <div class="group-picker">${[3,4,5].filter(n=>n<=mx).map(n=>`<div class="group-opt${groupSize===n?' selected':''}" onclick="setGroupSize(${n})"><div class="g-num">${n}</div><div class="g-lbl">people</div></div>`).join('')}</div>
+        ${bookingData.service?`<div class="price-breakdown"><div class="old-price">$${bookingData.service.price}/person</div><div class="new-price">$${getPrice(bookingData.service.price)}</div><div class="per-person">per person</div><div class="total-line">Group total: <strong>$${getGroupTotal(bookingData.service.price)}</strong> for ${groupSize} people</div><div class="save-line">You save $${(bookingData.service.price*groupSize)-getGroupTotal(bookingData.service.price)}</div></div>`:''}`;
+    }else if(bookingStep===ds){
+        c.innerHTML=`<div class="date-scroll">${generateDates().map((d,i)=>`<div class="date-item${bookingData.date&&bookingData.date.full===d.full?' selected':''}" onclick="selectDate(${i})"><div class="day-name">${d.dayName}</div><div class="day-num">${d.dayNum}</div></div>`).join('')}</div>`;
+    }else if(bookingStep===ts){
+        c.innerHTML=`<div class="time-grid">${generateTimes().map(t=>`<div class="time-slot${t.available?'':' unavailable'}${bookingData.time===t.label?' selected':''}" onclick="${t.available?`selectTime('${t.label}')`:''}">${t.label}</div>`).join('')}</div>`;
+    }else if(bookingStep===cs){
+        const isP=isPool&&groupSize>=3,pp=isP?getPrice(bookingData.service.price):bookingData.service.price,tp=isP?getGroupTotal(bookingData.service.price):bookingData.service.price,sv=isP?(bookingData.service.price*groupSize)-tp:0;
+        c.innerHTML=`<div class="booking-summary">
+            <div class="summary-row"><span class="label">Barber</span><span>${selectedBarber.name}</span></div>
+            <div class="summary-row"><span class="label">Mode</span><span>${isP?'&#128101; Pool ('+groupSize+' people)':'&#128081; Black (Solo)'}</span></div>
+            <div class="summary-row"><span class="label">Service</span><span>${bookingData.service.name}</span></div>
+            ${isP?`<div class="summary-row"><span class="label">Per person</span><span class="savings">$${pp} <s style="color:var(--gray-300);">$${bookingData.service.price}</s></span></div>`:''}
+            <div class="summary-row"><span class="label">Date</span><span>${bookingData.date.full}</span></div>
+            <div class="summary-row"><span class="label">Time</span><span>${bookingData.time}</span></div>
+            ${sv?`<div class="summary-row"><span class="label">Savings</span><span class="savings">-$${sv}</span></div>`:''}
+            <div class="summary-row total"><span>Total</span><span>$${tp}</span></div>
+        </div>
+        <div style="padding:16px;"><div style="margin-bottom:12px;"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Your address</label><input class="input-field" placeholder="Enter your address" value="${bookingData.address}" oninput="bookingData.address=this.value"></div>
+        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Notes (optional)</label><textarea class="input-field" style="min-height:80px;resize:vertical;" placeholder="Special requests..." oninput="bookingData.notes=this.value">${bookingData.notes}</textarea></div></div>`;
     }
 }
 
-function selectBookingService(index) {
-    bookingData.service = selectedBarber.services[index];
-    renderBookingStep();
+function nextBookingStep(){
+    const isPool=bookingMode==='pool'&&selectedBarber.poolAvailable,ds=isPool?2:1,ts=isPool?3:2,cs=isPool?4:3;
+    if(bookingStep===0&&!bookingData.service){showToast('Select a service');return;}
+    if(bookingStep===ds&&!bookingData.date){showToast('Select a date');return;}
+    if(bookingStep===ts&&!bookingData.time){showToast('Select a time');return;}
+    if(bookingStep===cs){confirmBooking();return;}
+    bookingStep++;renderBookingStep();
 }
+function prevBookingStep(){if(bookingStep>0){bookingStep--;renderBookingStep();}}
 
-function selectDate(index) {
-    bookingData.date = generateDates()[index];
-    renderBookingStep();
-}
-
-function selectTime(time) {
-    bookingData.time = time;
-    renderBookingStep();
-}
-
-function generateDates() {
-    const dates = [];
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    for (let i = 0; i < 14; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() + i);
-        dates.push({
-            dayName: dayNames[d.getDay()],
-            dayNum: d.getDate(),
-            full: `${monthNames[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`
-        });
-    }
-    return dates;
-}
-
-function generateTimes() {
-    const times = [];
-    for (let h = 9; h <= 18; h++) {
-        const hour = h > 12 ? h - 12 : h;
-        const period = h >= 12 ? 'PM' : 'AM';
-        times.push({ label: `${hour}:00 ${period}`, available: Math.random() > 0.25 });
-        if (h < 18) times.push({ label: `${hour}:30 ${period}`, available: Math.random() > 0.3 });
-    }
-    return times;
-}
-
-function nextBookingStep() {
-    const isPool = bookingMode === 'pool' && selectedBarber.poolAvailable;
-    const totalSteps = isPool ? 5 : 4;
-    const dateStep = isPool ? 2 : 1;
-    const timeStep = isPool ? 3 : 2;
-    const confirmStep = isPool ? 4 : 3;
-
-    if (bookingStep === 0 && !bookingData.service) {
-        showToast('Please select a service');
-        return;
-    }
-    if (bookingStep === dateStep && !bookingData.date) {
-        showToast('Please select a date');
-        return;
-    }
-    if (bookingStep === timeStep && !bookingData.time) {
-        showToast('Please select a time');
-        return;
-    }
-    if (bookingStep === confirmStep) {
-        confirmBooking();
-        return;
-    }
-    bookingStep++;
-    renderBookingStep();
-}
-
-function prevBookingStep() {
-    if (bookingStep > 0) {
-        bookingStep--;
-        renderBookingStep();
-    }
-}
-
-function confirmBooking() {
-    const isPoolBooking = bookingMode === 'pool' && selectedBarber.poolAvailable && groupSize >= 3;
-    const totalPrice = isPoolBooking ? getGroupTotal(bookingData.service.price) : bookingData.service.price;
-
-    const newBooking = {
-        id: myBookings.length + 1,
-        barberId: selectedBarber.id,
-        barberName: selectedBarber.name,
-        barberInitials: selectedBarber.initials,
-        service: bookingData.service.name,
-        date: bookingData.date.full,
-        time: bookingData.time,
-        status: 'confirmed',
-        price: totalPrice,
-        mode: isPoolBooking ? 'pool' : 'black',
-        groupSize: isPoolBooking ? groupSize : 1,
-        address: bookingData.address || 'Address not set'
-    };
-    myBookings.unshift(newBooking);
-
-    const modeLabel = isPoolBooking ? `Pool (${groupSize} people)` : 'Black (Solo VIP)';
-    document.getElementById('modal-details').textContent =
-        `${bookingData.service.name} with ${selectedBarber.name} on ${bookingData.date.full} at ${bookingData.time} — ${modeLabel} — $${totalPrice}`;
+function confirmBooking(){
+    const isP=bookingMode==='pool'&&selectedBarber.poolAvailable&&groupSize>=3,tp=isP?getGroupTotal(bookingData.service.price):bookingData.service.price;
+    myBookings.unshift({id:myBookings.length+1,barberId:selectedBarber.id,barberName:selectedBarber.name,barberInitials:selectedBarber.initials,service:bookingData.service.name,date:bookingData.date.full,time:bookingData.time,status:'confirmed',price:tp,mode:isP?'pool':'black',groupSize:isP?groupSize:1});
+    document.getElementById('modal-details').textContent=`${bookingData.service.name} with ${selectedBarber.name}\n${bookingData.date.full} at ${bookingData.time}\n${isP?'Pool ('+groupSize+' people)':'Black (Solo VIP)'} — $${tp}`;
     document.getElementById('confirmation-modal').classList.add('active');
+    bookingData={service:null,date:null,time:null,address:'',notes:''};bookingStep=0;
+}
+function closeModal(){document.getElementById('confirmation-modal').classList.remove('active');}
 
-    bookingData = { service: null, date: null, time: null, address: '', notes: '' };
-    bookingStep = 0;
+function generateDates(){const d=[],dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];for(let i=0;i<14;i++){const x=new Date();x.setDate(x.getDate()+i);d.push({dayName:dn[x.getDay()],dayNum:x.getDate(),full:`${mn[x.getMonth()]} ${x.getDate()}, ${x.getFullYear()}`});}return d;}
+function generateTimes(){const t=[];for(let h=9;h<=18;h++){const hr=h>12?h-12:h,p=h>=12?'PM':'AM';t.push({label:`${hr}:00 ${p}`,available:Math.random()>0.25});if(h<18)t.push({label:`${hr}:30 ${p}`,available:Math.random()>0.3});}return t;}
+
+function renderBookings(tab='upcoming'){
+    const f=tab==='upcoming'?myBookings.filter(b=>b.status==='confirmed'||b.status==='pending'):myBookings.filter(b=>b.status==='completed'||b.status==='cancelled');
+    document.getElementById('bookings-list').innerHTML=f.length?f.map(b=>`<div class="booking-item"><div class="booking-top"><div class="avatar avatar-sm">${b.barberInitials}</div><div class="booking-details"><h4>${b.barberName}</h4><p>${b.service}${b.groupSize>1?' · '+b.groupSize+' people':''}</p></div><span class="status-pill ${b.status}">${b.status}</span></div><div class="booking-meta"><span>${b.date}</span><span>${b.time}</span><span style="font-weight:700;color:var(--black);">$${b.price}</span></div></div>`).join(''):`<div class="empty-state"><h3>No ${tab} bookings</h3><p>${tab==='upcoming'?'Book a barber to get started':'Past bookings appear here'}</p></div>`;
+}
+function switchBookingTab(tab,el){document.querySelectorAll('.switch-opt').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderBookings(tab);}
+
+function renderDashboard(){
+    const mx=Math.max(...weekEarnings.map(w=>w.amount));
+    document.getElementById('earnings-chart').innerHTML=weekEarnings.map(w=>`<div class="chart-bar" style="height:${(w.amount/mx)*100}%"></div>`).join('');
+    document.getElementById('chart-labels').innerHTML=weekEarnings.map(w=>`<span>${w.day}</span>`).join('');
+    document.getElementById('dashboard-schedule').innerHTML=dashSchedule.map(s=>`<div class="sched-item"><div class="sched-time"><div class="t">${s.time}</div><div class="p">${s.period}</div></div><div class="sched-info"><h4>${s.client}</h4><p>${s.service}</p></div><span class="status-pill ${s.status}">${s.status}</span></div>`).join('');
 }
 
-function closeModal() {
-    document.getElementById('confirmation-modal').classList.remove('active');
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+// ===== LIVE MAP =====
+const mapBarbers = [
+    {id:1,name:"Marcus",initials:"MJ",tier:"black",poolAvailable:true},
+    {id:3,name:"DeShawn",initials:"DC",tier:"pool",poolAvailable:true},
+    {id:5,name:"Tony",initials:"TR",tier:"black",poolAvailable:true},
+    {id:6,name:"Jaylen",initials:"JB",tier:"pool",poolAvailable:true},
+    {id:7,name:"Victor",initials:"VO",tier:"black",poolAvailable:true},
+    {id:9,name:"Omar",initials:"OH",tier:"pool",poolAvailable:true},
+    {id:10,name:"Leo",initials:"LM",tier:"pool",poolAvailable:true},
+    {id:12,name:"Rafael",initials:"RD",tier:"pool",poolAvailable:true}
+];
+
+function initMap(){
+    const container=document.getElementById('map-barbers');
+    if(!container)return;
+    container.innerHTML='';
+    mapBarbers.forEach((b,i)=>{
+        const el=document.createElement('div');
+        el.className=`map-barber${b.poolAvailable?' pool':''}`;
+        el.id=`map-b-${b.id}`;
+        el.onclick=()=>openBarberProfile(b.id);
+        el.innerHTML=`<div class="map-barber-icon">&#9986;</div><div class="map-barber-name">${b.name}</div>`;
+        const angle=(i/mapBarbers.length)*Math.PI*2;
+        const radius=25+Math.random()*18;
+        el.style.left=`${50+Math.cos(angle)*radius}%`;
+        el.style.top=`${50+Math.sin(angle)*radius}%`;
+        el.style.transform='translate(-50%,-50%)';
+        container.appendChild(el);
+    });
+    document.getElementById('map-barber-count').textContent=mapBarbers.length;
+    moveBarbers();
 }
 
-// ========== BOOKINGS LIST ==========
-function renderBookings(tab = 'upcoming') {
-    const now = new Date();
-    let filtered;
-    if (tab === 'upcoming') {
-        filtered = myBookings.filter(b => b.status === 'confirmed' || b.status === 'pending');
-    } else {
-        filtered = myBookings.filter(b => b.status === 'completed' || b.status === 'cancelled');
-    }
-
-    const list = document.getElementById('bookings-list');
-    if (filtered.length === 0) {
-        list.innerHTML = `
-            <div class="empty-state">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <h3>No ${tab} bookings</h3>
-                <p>${tab === 'upcoming' ? 'Book a barber to get started!' : 'Your past bookings will appear here.'}</p>
-            </div>
-        `;
-        return;
-    }
-
-    list.innerHTML = filtered.map(b => `
-        <div class="card" style="margin-bottom: 10px;">
-            <div class="booking-list-item">
-                <div class="booking-list-header">
-                    <div class="avatar avatar-sm">${b.barberInitials}</div>
-                    <div class="booking-list-details">
-                        <h4>${b.barberName}</h4>
-                        <p>${b.service}</p>
-                    </div>
-                    <span class="booking-status ${b.status}">${b.status}</span>
-                </div>
-                <div class="booking-list-meta">
-                    <span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        ${b.date}
-                    </span>
-                    <span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        ${b.time}
-                    </span>
-                    <span style="font-weight: 600; color: var(--primary-light);">$${b.price}${b.groupSize > 1 ? ' (' + b.groupSize + ' ppl)' : ''}</span>
-                </div>
-            </div>
-        </div>
-    `).join('');
+function moveBarbers(){
+    mapBarbers.forEach(b=>{
+        const el=document.getElementById(`map-b-${b.id}`);
+        if(!el)return;
+        const cx=parseFloat(el.style.left);
+        const cy=parseFloat(el.style.top);
+        const dx=(Math.random()-0.5)*12;
+        const dy=(Math.random()-0.5)*12;
+        let nx=Math.max(8,Math.min(92,cx+dx));
+        let ny=Math.max(8,Math.min(85,cy+dy));
+        if(Math.abs(nx-50)<12&&Math.abs(ny-50)<12){
+            nx+=(nx>50?8:-8);
+            ny+=(ny>50?8:-8);
+        }
+        el.style.left=`${nx}%`;
+        el.style.top=`${ny}%`;
+    });
+    setTimeout(moveBarbers,3000);
 }
 
-function switchBookingTab(tab, el) {
-    document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
-    el.classList.add('active');
-    renderBookings(tab);
-}
-
-// ========== BARBER DASHBOARD ==========
-function renderDashboard() {
-    const maxEarning = Math.max(...weekEarnings.map(w => w.amount));
-    document.getElementById('earnings-chart').innerHTML = weekEarnings.map(w =>
-        `<div class="chart-bar" style="height: ${(w.amount / maxEarning) * 100}%" title="$${w.amount}"></div>`
-    ).join('');
-    document.getElementById('chart-labels').innerHTML = weekEarnings.map(w =>
-        `<span>${w.day}</span>`
-    ).join('');
-
-    document.getElementById('dashboard-schedule').innerHTML = dashboardSchedule.map(s => `
-        <div class="card" style="margin-bottom: 8px;">
-            <div class="upcoming-item">
-                <div class="upcoming-time">
-                    <div class="time">${s.time}</div>
-                    <div class="period">${s.period}</div>
-                </div>
-                <div class="upcoming-details">
-                    <h4>${s.client}</h4>
-                    <p>${s.service}</p>
-                </div>
-                <span class="booking-status ${s.status}">${s.status}</span>
-            </div>
-        </div>
-    `).join('');
-}
-
-// ========== TOAST ==========
-function showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2500);
-}
-
-// ========== INIT ==========
-document.addEventListener('DOMContentLoaded', () => {
-    renderHomeBarbers();
-    renderExploreBarbers();
-    renderBookings('upcoming');
-});
+document.addEventListener('DOMContentLoaded',()=>{renderHomeBarbers();renderExploreBarbers();renderBookings('upcoming');initMap();});
 </script>
 </body>
 </html>
